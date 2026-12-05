@@ -2239,7 +2239,7 @@ skills:
                       skill: 1
                       with: Char_PECS_Jupiter_N
                   overlap: 4
-              maxStack: 0
+              maxStack: 1
               overlapGroup: -1
         - rate: 2.72
           type: 0
@@ -2492,7 +2492,7 @@ skills:
                       skill: 1
                       with: Char_PECS_Jupiter_N
                   overlap: 4
-              maxStack: 0
+              maxStack: 1
               overlapGroup: -1
         - rate: 2.945
           type: 0
@@ -2745,7 +2745,7 @@ skills:
                       skill: 1
                       with: Char_PECS_Jupiter_N
                   overlap: 4
-              maxStack: 0
+              maxStack: 1
               overlapGroup: -1
         - rate: 3.17
           type: 0
@@ -2998,7 +2998,7 @@ skills:
                       skill: 1
                       with: Char_PECS_Jupiter_N
                   overlap: 4
-              maxStack: 0
+              maxStack: 1
               overlapGroup: -1
         - rate: 3.395
           type: 0
@@ -3251,7 +3251,7 @@ skills:
                       skill: 1
                       with: Char_PECS_Jupiter_N
                   overlap: 4
-              maxStack: 0
+              maxStack: 1
               overlapGroup: -1
         - rate: 3.62
           type: 0
@@ -3504,7 +3504,7 @@ skills:
                       skill: 1
                       with: Char_PECS_Jupiter_N
                   overlap: 4
-              maxStack: 0
+              maxStack: 1
               overlapGroup: -1
         - rate: 3.845
           type: 0
@@ -3757,7 +3757,7 @@ skills:
                       skill: 1
                       with: Char_PECS_Jupiter_N
                   overlap: 4
-              maxStack: 0
+              maxStack: 1
               overlapGroup: -1
         - rate: 4.07
           type: 0
@@ -4010,7 +4010,7 @@ skills:
                       skill: 1
                       with: Char_PECS_Jupiter_N
                   overlap: 4
-              maxStack: 0
+              maxStack: 1
               overlapGroup: -1
         - rate: 4.295
           type: 0
@@ -4263,7 +4263,7 @@ skills:
                       skill: 1
                       with: Char_PECS_Jupiter_N
                   overlap: 4
-              maxStack: 0
+              maxStack: 1
               overlapGroup: -1
         - rate: 4.52
           type: 0
@@ -4516,7 +4516,7 @@ skills:
                       skill: 1
                       with: Char_PECS_Jupiter_N
                   overlap: 4
-              maxStack: 0
+              maxStack: 1
               overlapGroup: -1
     values:
       index:
@@ -7533,6 +7533,57 @@ skills:
                   overlap: 4
               maxStack: 0
               overlapGroup: -1
+            - key: Effect_PECS_Jupiter_N_38
+              on: attack_success
+              if:
+                - on:
+                    target: squad
+                    func: OR
+                    select:
+                      - Effect_BUFF_Olympus_N_1
+                      - Effect_BUFF_Olympus_N_2
+                      - Effect_BUFF_Olympus_N_3
+                      - Effect_BUFF_Olympus_N_4
+                      - Effect_BUFF_Olympus_N_5
+                      - Effect_BUFF_Olympus_N_6
+                      - Effect_BUFF_Olympus_N_7
+                      - Effect_BUFF_Olympus_N_8
+                      - Effect_BUFF_Olympus_N_9
+                      - Effect_BUFF_Olympus_N_10
+                      - Effect_BUFF_Olympus_N_11
+                    attr: 6
+                - false
+              body:
+                - 0
+                - 1
+              class:
+                - 0
+                - 1
+                - 2
+              role:
+                - 0
+                - 1
+                - 2
+              target: 0
+              buffs:
+                - icon: BuffIcon_TOGETHER_ATTACK
+                  desc:
+                    desc: Effect_PECS_Jupiter_N_38_1
+                    type: 1
+                    value: Char_PECS_Jupiter_N
+                    level: "0"
+                  attr: 0
+                  erase:
+                    rounds: 1
+                  value:
+                    isBuff: true
+                    type: 102
+                    collaborate:
+                      skill: 1
+                      with: Char_PECS_Jupiter_N
+                  overlap: 4
+              maxStack: 1
+              overlapGroup: -1
         - rate: 2.72
           type: 0
           range: 2
@@ -7732,6 +7783,57 @@ skills:
                       per: 1%
                   overlap: 4
               maxStack: 0
+              overlapGroup: -1
+            - key: Effect_PECS_Jupiter_N_38
+              on: attack_success
+              if:
+                - on:
+                    target: squad
+                    func: OR
+                    select:
+                      - Effect_BUFF_Olympus_N_1
+                      - Effect_BUFF_Olympus_N_2
+                      - Effect_BUFF_Olympus_N_3
+                      - Effect_BUFF_Olympus_N_4
+                      - Effect_BUFF_Olympus_N_5
+                      - Effect_BUFF_Olympus_N_6
+                      - Effect_BUFF_Olympus_N_7
+                      - Effect_BUFF_Olympus_N_8
+                      - Effect_BUFF_Olympus_N_9
+                      - Effect_BUFF_Olympus_N_10
+                      - Effect_BUFF_Olympus_N_11
+                    attr: 6
+                - false
+              body:
+                - 0
+                - 1
+              class:
+                - 0
+                - 1
+                - 2
+              role:
+                - 0
+                - 1
+                - 2
+              target: 0
+              buffs:
+                - icon: BuffIcon_TOGETHER_ATTACK
+                  desc:
+                    desc: Effect_PECS_Jupiter_N_38_1
+                    type: 1
+                    value: Char_PECS_Jupiter_N
+                    level: "0"
+                  attr: 0
+                  erase:
+                    rounds: 1
+                  value:
+                    isBuff: true
+                    type: 102
+                    collaborate:
+                      skill: 1
+                      with: Char_PECS_Jupiter_N
+                  overlap: 4
+              maxStack: 1
               overlapGroup: -1
         - rate: 2.945
           type: 0
@@ -7933,6 +8035,57 @@ skills:
                   overlap: 4
               maxStack: 0
               overlapGroup: -1
+            - key: Effect_PECS_Jupiter_N_38
+              on: attack_success
+              if:
+                - on:
+                    target: squad
+                    func: OR
+                    select:
+                      - Effect_BUFF_Olympus_N_1
+                      - Effect_BUFF_Olympus_N_2
+                      - Effect_BUFF_Olympus_N_3
+                      - Effect_BUFF_Olympus_N_4
+                      - Effect_BUFF_Olympus_N_5
+                      - Effect_BUFF_Olympus_N_6
+                      - Effect_BUFF_Olympus_N_7
+                      - Effect_BUFF_Olympus_N_8
+                      - Effect_BUFF_Olympus_N_9
+                      - Effect_BUFF_Olympus_N_10
+                      - Effect_BUFF_Olympus_N_11
+                    attr: 6
+                - false
+              body:
+                - 0
+                - 1
+              class:
+                - 0
+                - 1
+                - 2
+              role:
+                - 0
+                - 1
+                - 2
+              target: 0
+              buffs:
+                - icon: BuffIcon_TOGETHER_ATTACK
+                  desc:
+                    desc: Effect_PECS_Jupiter_N_38_1
+                    type: 1
+                    value: Char_PECS_Jupiter_N
+                    level: "0"
+                  attr: 0
+                  erase:
+                    rounds: 1
+                  value:
+                    isBuff: true
+                    type: 102
+                    collaborate:
+                      skill: 1
+                      with: Char_PECS_Jupiter_N
+                  overlap: 4
+              maxStack: 1
+              overlapGroup: -1
         - rate: 3.17
           type: 0
           range: 2
@@ -8132,6 +8285,57 @@ skills:
                       per: 1%
                   overlap: 4
               maxStack: 0
+              overlapGroup: -1
+            - key: Effect_PECS_Jupiter_N_38
+              on: attack_success
+              if:
+                - on:
+                    target: squad
+                    func: OR
+                    select:
+                      - Effect_BUFF_Olympus_N_1
+                      - Effect_BUFF_Olympus_N_2
+                      - Effect_BUFF_Olympus_N_3
+                      - Effect_BUFF_Olympus_N_4
+                      - Effect_BUFF_Olympus_N_5
+                      - Effect_BUFF_Olympus_N_6
+                      - Effect_BUFF_Olympus_N_7
+                      - Effect_BUFF_Olympus_N_8
+                      - Effect_BUFF_Olympus_N_9
+                      - Effect_BUFF_Olympus_N_10
+                      - Effect_BUFF_Olympus_N_11
+                    attr: 6
+                - false
+              body:
+                - 0
+                - 1
+              class:
+                - 0
+                - 1
+                - 2
+              role:
+                - 0
+                - 1
+                - 2
+              target: 0
+              buffs:
+                - icon: BuffIcon_TOGETHER_ATTACK
+                  desc:
+                    desc: Effect_PECS_Jupiter_N_38_1
+                    type: 1
+                    value: Char_PECS_Jupiter_N
+                    level: "0"
+                  attr: 0
+                  erase:
+                    rounds: 1
+                  value:
+                    isBuff: true
+                    type: 102
+                    collaborate:
+                      skill: 1
+                      with: Char_PECS_Jupiter_N
+                  overlap: 4
+              maxStack: 1
               overlapGroup: -1
         - rate: 3.395
           type: 0
@@ -8333,6 +8537,57 @@ skills:
                   overlap: 4
               maxStack: 0
               overlapGroup: -1
+            - key: Effect_PECS_Jupiter_N_38
+              on: attack_success
+              if:
+                - on:
+                    target: squad
+                    func: OR
+                    select:
+                      - Effect_BUFF_Olympus_N_1
+                      - Effect_BUFF_Olympus_N_2
+                      - Effect_BUFF_Olympus_N_3
+                      - Effect_BUFF_Olympus_N_4
+                      - Effect_BUFF_Olympus_N_5
+                      - Effect_BUFF_Olympus_N_6
+                      - Effect_BUFF_Olympus_N_7
+                      - Effect_BUFF_Olympus_N_8
+                      - Effect_BUFF_Olympus_N_9
+                      - Effect_BUFF_Olympus_N_10
+                      - Effect_BUFF_Olympus_N_11
+                    attr: 6
+                - false
+              body:
+                - 0
+                - 1
+              class:
+                - 0
+                - 1
+                - 2
+              role:
+                - 0
+                - 1
+                - 2
+              target: 0
+              buffs:
+                - icon: BuffIcon_TOGETHER_ATTACK
+                  desc:
+                    desc: Effect_PECS_Jupiter_N_38_1
+                    type: 1
+                    value: Char_PECS_Jupiter_N
+                    level: "0"
+                  attr: 0
+                  erase:
+                    rounds: 1
+                  value:
+                    isBuff: true
+                    type: 102
+                    collaborate:
+                      skill: 1
+                      with: Char_PECS_Jupiter_N
+                  overlap: 4
+              maxStack: 1
+              overlapGroup: -1
         - rate: 3.62
           type: 0
           range: 2
@@ -8532,6 +8787,57 @@ skills:
                       per: 1%
                   overlap: 4
               maxStack: 0
+              overlapGroup: -1
+            - key: Effect_PECS_Jupiter_N_38
+              on: attack_success
+              if:
+                - on:
+                    target: squad
+                    func: OR
+                    select:
+                      - Effect_BUFF_Olympus_N_1
+                      - Effect_BUFF_Olympus_N_2
+                      - Effect_BUFF_Olympus_N_3
+                      - Effect_BUFF_Olympus_N_4
+                      - Effect_BUFF_Olympus_N_5
+                      - Effect_BUFF_Olympus_N_6
+                      - Effect_BUFF_Olympus_N_7
+                      - Effect_BUFF_Olympus_N_8
+                      - Effect_BUFF_Olympus_N_9
+                      - Effect_BUFF_Olympus_N_10
+                      - Effect_BUFF_Olympus_N_11
+                    attr: 6
+                - false
+              body:
+                - 0
+                - 1
+              class:
+                - 0
+                - 1
+                - 2
+              role:
+                - 0
+                - 1
+                - 2
+              target: 0
+              buffs:
+                - icon: BuffIcon_TOGETHER_ATTACK
+                  desc:
+                    desc: Effect_PECS_Jupiter_N_38_1
+                    type: 1
+                    value: Char_PECS_Jupiter_N
+                    level: "0"
+                  attr: 0
+                  erase:
+                    rounds: 1
+                  value:
+                    isBuff: true
+                    type: 102
+                    collaborate:
+                      skill: 1
+                      with: Char_PECS_Jupiter_N
+                  overlap: 4
+              maxStack: 1
               overlapGroup: -1
         - rate: 3.845
           type: 0
@@ -8733,6 +9039,57 @@ skills:
                   overlap: 4
               maxStack: 0
               overlapGroup: -1
+            - key: Effect_PECS_Jupiter_N_38
+              on: attack_success
+              if:
+                - on:
+                    target: squad
+                    func: OR
+                    select:
+                      - Effect_BUFF_Olympus_N_1
+                      - Effect_BUFF_Olympus_N_2
+                      - Effect_BUFF_Olympus_N_3
+                      - Effect_BUFF_Olympus_N_4
+                      - Effect_BUFF_Olympus_N_5
+                      - Effect_BUFF_Olympus_N_6
+                      - Effect_BUFF_Olympus_N_7
+                      - Effect_BUFF_Olympus_N_8
+                      - Effect_BUFF_Olympus_N_9
+                      - Effect_BUFF_Olympus_N_10
+                      - Effect_BUFF_Olympus_N_11
+                    attr: 6
+                - false
+              body:
+                - 0
+                - 1
+              class:
+                - 0
+                - 1
+                - 2
+              role:
+                - 0
+                - 1
+                - 2
+              target: 0
+              buffs:
+                - icon: BuffIcon_TOGETHER_ATTACK
+                  desc:
+                    desc: Effect_PECS_Jupiter_N_38_1
+                    type: 1
+                    value: Char_PECS_Jupiter_N
+                    level: "0"
+                  attr: 0
+                  erase:
+                    rounds: 1
+                  value:
+                    isBuff: true
+                    type: 102
+                    collaborate:
+                      skill: 1
+                      with: Char_PECS_Jupiter_N
+                  overlap: 4
+              maxStack: 1
+              overlapGroup: -1
         - rate: 4.07
           type: 0
           range: 2
@@ -8932,6 +9289,57 @@ skills:
                       per: 1%
                   overlap: 4
               maxStack: 0
+              overlapGroup: -1
+            - key: Effect_PECS_Jupiter_N_38
+              on: attack_success
+              if:
+                - on:
+                    target: squad
+                    func: OR
+                    select:
+                      - Effect_BUFF_Olympus_N_1
+                      - Effect_BUFF_Olympus_N_2
+                      - Effect_BUFF_Olympus_N_3
+                      - Effect_BUFF_Olympus_N_4
+                      - Effect_BUFF_Olympus_N_5
+                      - Effect_BUFF_Olympus_N_6
+                      - Effect_BUFF_Olympus_N_7
+                      - Effect_BUFF_Olympus_N_8
+                      - Effect_BUFF_Olympus_N_9
+                      - Effect_BUFF_Olympus_N_10
+                      - Effect_BUFF_Olympus_N_11
+                    attr: 6
+                - false
+              body:
+                - 0
+                - 1
+              class:
+                - 0
+                - 1
+                - 2
+              role:
+                - 0
+                - 1
+                - 2
+              target: 0
+              buffs:
+                - icon: BuffIcon_TOGETHER_ATTACK
+                  desc:
+                    desc: Effect_PECS_Jupiter_N_38_1
+                    type: 1
+                    value: Char_PECS_Jupiter_N
+                    level: "0"
+                  attr: 0
+                  erase:
+                    rounds: 1
+                  value:
+                    isBuff: true
+                    type: 102
+                    collaborate:
+                      skill: 1
+                      with: Char_PECS_Jupiter_N
+                  overlap: 4
+              maxStack: 1
               overlapGroup: -1
         - rate: 4.295
           type: 0
@@ -9133,6 +9541,57 @@ skills:
                   overlap: 4
               maxStack: 0
               overlapGroup: -1
+            - key: Effect_PECS_Jupiter_N_38
+              on: attack_success
+              if:
+                - on:
+                    target: squad
+                    func: OR
+                    select:
+                      - Effect_BUFF_Olympus_N_1
+                      - Effect_BUFF_Olympus_N_2
+                      - Effect_BUFF_Olympus_N_3
+                      - Effect_BUFF_Olympus_N_4
+                      - Effect_BUFF_Olympus_N_5
+                      - Effect_BUFF_Olympus_N_6
+                      - Effect_BUFF_Olympus_N_7
+                      - Effect_BUFF_Olympus_N_8
+                      - Effect_BUFF_Olympus_N_9
+                      - Effect_BUFF_Olympus_N_10
+                      - Effect_BUFF_Olympus_N_11
+                    attr: 6
+                - false
+              body:
+                - 0
+                - 1
+              class:
+                - 0
+                - 1
+                - 2
+              role:
+                - 0
+                - 1
+                - 2
+              target: 0
+              buffs:
+                - icon: BuffIcon_TOGETHER_ATTACK
+                  desc:
+                    desc: Effect_PECS_Jupiter_N_38_1
+                    type: 1
+                    value: Char_PECS_Jupiter_N
+                    level: "0"
+                  attr: 0
+                  erase:
+                    rounds: 1
+                  value:
+                    isBuff: true
+                    type: 102
+                    collaborate:
+                      skill: 1
+                      with: Char_PECS_Jupiter_N
+                  overlap: 4
+              maxStack: 1
+              overlapGroup: -1
         - rate: 4.52
           type: 0
           range: 2
@@ -9333,6 +9792,57 @@ skills:
                   overlap: 4
               maxStack: 0
               overlapGroup: -1
+            - key: Effect_PECS_Jupiter_N_38
+              on: attack_success
+              if:
+                - on:
+                    target: squad
+                    func: OR
+                    select:
+                      - Effect_BUFF_Olympus_N_1
+                      - Effect_BUFF_Olympus_N_2
+                      - Effect_BUFF_Olympus_N_3
+                      - Effect_BUFF_Olympus_N_4
+                      - Effect_BUFF_Olympus_N_5
+                      - Effect_BUFF_Olympus_N_6
+                      - Effect_BUFF_Olympus_N_7
+                      - Effect_BUFF_Olympus_N_8
+                      - Effect_BUFF_Olympus_N_9
+                      - Effect_BUFF_Olympus_N_10
+                      - Effect_BUFF_Olympus_N_11
+                    attr: 6
+                - false
+              body:
+                - 0
+                - 1
+              class:
+                - 0
+                - 1
+                - 2
+              role:
+                - 0
+                - 1
+                - 2
+              target: 0
+              buffs:
+                - icon: BuffIcon_TOGETHER_ATTACK
+                  desc:
+                    desc: Effect_PECS_Jupiter_N_38_1
+                    type: 1
+                    value: Char_PECS_Jupiter_N
+                    level: "0"
+                  attr: 0
+                  erase:
+                    rounds: 1
+                  value:
+                    isBuff: true
+                    type: 102
+                    collaborate:
+                      skill: 1
+                      with: Char_PECS_Jupiter_N
+                  overlap: 4
+              maxStack: 1
+              overlapGroup: -1
     values:
       index:
         - 0
@@ -9408,6 +9918,14 @@ skills:
               level: "0.010000"
             base: 0.1
             per: 0.01
+            chance: 1
+          - icon: BuffIcon_TOGETHER_ATTACK
+            desc:
+              desc: Effect_PECS_Jupiter_N_38_1
+              type: 1
+              value: Char_PECS_Jupiter_N
+              level: "0"
+            value: Char_PECS_Jupiter_N
             chance: 1
     desc:
       KR: |-

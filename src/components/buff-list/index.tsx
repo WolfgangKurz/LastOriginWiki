@@ -1279,17 +1279,20 @@ const BuffRendererCoreBase: FunctionalComponent<BuffRendererCoreProps> = (props)
 						</span>
 					] } />;
 			} else if ("buffed" in trigger) {
-				return <Locale k="BUFFTRIGGER_BUFFED" p={ [<>
-					{ arrayrize(trigger.buffed)
-						.map(r => <span class={ cn("SubBadge", style.SubBadge, style.Narrow) }>
-							<span data-type="buff-uid" class="badge bg-dark">
-								{ getBuffUid(props.uid, r) }
-							</span>
-							<Locale k={ r } />
-						</span>)
-						.gap("・")
-					}
-				</>] } />;
+				return <Locale
+					k={ trigger.for === "target" ? "BUFFTRIGGER_BUFFED_TARGET" : "BUFFTRIGGER_BUFFED" }
+					p={ [<>
+						{ arrayrize(trigger.buffed)
+							.map(r => <span class={ cn("SubBadge", style.SubBadge, style.Narrow) }>
+								<span data-type="buff-uid" class="badge bg-dark">
+									{ getBuffUid(props.uid, r) }
+								</span>
+								<Locale k={ r } />
+							</span>)
+							.gap("・")
+						}
+					</>] }
+				/>;
 			} else if ("fail" in trigger) {
 				switch (trigger.fail) {
 					case "active":

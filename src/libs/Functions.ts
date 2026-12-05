@@ -1,5 +1,6 @@
 import { Signal } from "@preact/signals";
 import { ObjectState } from "./State";
+import { STAGE_SUB_TYPE } from "@/types/Enums";
 
 export function FormatNumber (num: number): string {
 	if (num === 0) return num.toString();
@@ -277,4 +278,10 @@ export function clamp (value: number, min: number = 0.0, max: number = 1.0): num
 export function arrayrize<T> (value: T | T[]): T[] {
 	if (Array.isArray(value)) return value;
 	return [value];
+}
+
+export function isStoryType (type: STAGE_SUB_TYPE): boolean {
+	return type === STAGE_SUB_TYPE.STORYONLY ||
+		type === STAGE_SUB_TYPE.SIDE_STORYONLY ||
+		type === STAGE_SUB_TYPE.EX_STORYONLY;
 }

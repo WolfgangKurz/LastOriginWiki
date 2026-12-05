@@ -13,7 +13,7 @@ import { AssetsRoot } from "@/libs/Const.1";
 import { SetMeta } from "@/libs/Site";
 import { useTitle } from "@/libs/hooks";
 import { useLocale } from "@/libs/Locale";
-import { groupBy, isActive } from "@/libs/Functions";
+import { groupBy, isActive, isStoryType } from "@/libs/Functions";
 import { assertDBData, StaticDB, useDBData } from "@/libs/Loader";
 
 import Locale from "@/components/locale";
@@ -333,7 +333,7 @@ const DropTable: FunctionalComponent<DropTableProps> = (props) => {
 						})
 						.map(k => [k as unknown, groups[k]] as [keyof typeof groups, MapNodeEntity[]])
 						.map(([k, g]) => {
-							const targets = g.filter(n => n.type !== STAGE_SUB_TYPE.STORY && n.wave);
+							const targets = g.filter(n => !isStoryType(n.type) && n.wave);
 							return targets.map((n, i) => {
 								const drops = n.wave!
 									.reduce((p, c) => {

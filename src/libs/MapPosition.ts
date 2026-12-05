@@ -1,7 +1,9 @@
+import { STAGE_SUB_TYPE } from "@/types/Enums";
+
 type MapPositionNodeValue = [x: number, y: number] |
 [x: number, y: number, displayPrevLine: boolean | [x: number, y: number]] |
-[x: number, y: number, displayPrevLine: boolean | [x: number, y: number], nodeType: number] |
-[x: number, y: number, displayPrevLine: boolean | [x: number, y: number], nodeType: number, icon: string];
+[x: number, y: number, displayPrevLine: boolean | [x: number, y: number], nodeType: STAGE_SUB_TYPE] |
+[x: number, y: number, displayPrevLine: boolean | [x: number, y: number], nodeType: STAGE_SUB_TYPE, icon: string];
 type MapPositionMap = Record<string, MapPositionNodeValue>;
 type MapPositionWorld = Record<string, MapPositionMap>;
 type MapPositionType = Record<string, MapPositionWorld>;
@@ -119,6 +121,7 @@ const MapPosition: MapPositionType = {
 
 			"13-2EX": [1.6, 2],
 			"13-3EX": [4.8, 2, false],
+			"13-3C": [5.6, 2, false],
 		},
 		4: {
 			"13-25": [0, 1],
@@ -154,7 +157,7 @@ const MapPosition: MapPositionType = {
 
 			"13-4EX": [4.8, 2],
 			"13-5EX": [7.2, 2, false],
-			"13-3C": [8, 2, false],
+			"13-4C": [8, 2, false],
 		},
 	},
 
@@ -168,6 +171,23 @@ const MapPosition: MapPositionType = {
 			"CH1-5": [4, 1],
 			"CH1-6": [4.8, 1],
 			"CH1-7": [5.6, 1],
+
+			"EP1-1B": [1.6, 0, [0.8, 1]],
+			"EP1-2B": [2.4, 0],
+			"EP1-3B": [3.2, 0],
+
+			"EP4-1B": [2.6, 2, [3.2, 1]],
+			"EP4-2B": [3.4, 2],
+			"EP4-3B": [4.2, 2],
+			"EP4-4B": [5, 2],
+			"EP4-5B": [5.8, 2],
+			"EP4-6B": [6.6, 2],
+
+			"EP6-1B": [5.6, 0, [4.8, 1]],
+			"EP6-2B": [6.4, 0],
+			"EP6-3B": [7.2, 0],
+			"EP6-4B": [8, 0],
+			"EP6-5B": [8.8, 0],
 		},
 	},
 	2: {

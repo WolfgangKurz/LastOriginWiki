@@ -8,6 +8,7 @@ import { AssetsRoot } from "@/libs/Const.1";
 import MapPosition from "@/libs/MapPosition";
 
 import style from "./style.module.scss";
+import { isStoryType } from "@/libs/Functions";
 
 interface MapNodeProps {
 	node: MapNodeEntity;
@@ -20,10 +21,23 @@ interface MapNodeProps {
 	icon?: string;
 }
 const MapNode: FunctionalComponent<MapNodeProps> = (props) => {
+	function getTypeIdx (type: STAGE_SUB_TYPE): number {
+		switch (type) {
+			case STAGE_SUB_TYPE.NORMAL:
+			case STAGE_SUB_TYPE.STORYONLY:
+				return 0;
+			case STAGE_SUB_TYPE.SIDE:
+			case STAGE_SUB_TYPE.SIDE_STORYONLY:
+				return 1;
+			case STAGE_SUB_TYPE.EX:
+			case STAGE_SUB_TYPE.EX_STORYONLY:
+				return 2;
+		}
+		return 0;
+	}
+
 	const node = props.node;
-	const typeIdx = props.type === STAGE_SUB_TYPE.STORY
-		? 0 // temp
-		: props.type;
+	const typeIdx = getTypeIdx(props.type);
 
 	return <>
 		<image
@@ -45,7 +59,7 @@ const MapNode: FunctionalComponent<MapNodeProps> = (props) => {
 			class={ style.NodeIcon }
 			href={ props.icon
 				? `${AssetsRoot}/world/badge/${props.icon}.png`
-				: `${AssetsRoot}/world/mapicon_${typeIdx}${props.node.type === STAGE_SUB_TYPE.STORY ? "s" : "n"}.png`
+				: `${AssetsRoot}/world/mapicon_${typeIdx}${isStoryType(props.node.type) ? "s" : "n"}.png`
 			}
 			x={ props.icon ? "4" : "8" }
 			y={ props.icon ? "-4" : "1" }
@@ -148,8 +162,22 @@ const MapGrid: FunctionalComponent<MapGridProps> = (props) => {
 					notFoundList.push(node.text);
 				}
 
-				if (type === STAGE_SUB_TYPE.STORY)
-					type = (inPosition && MapPosition[wid][mid][node.text][3]) || STAGE_SUB_TYPE.MAIN;
+				const overrideType = inPosition && MapPosition[wid][mid][node.text][3];
+				if (overrideType !== undefined && overrideType !== false)
+					type = overrideType;
+				else {
+					switch (type) {
+						case STAGE_SUB_TYPE.STORYONLY:
+							type = STAGE_SUB_TYPE.NORMAL;
+							break;
+						case STAGE_SUB_TYPE.SIDE_STORYONLY:
+							type = STAGE_SUB_TYPE.SIDE;
+							break;
+						case STAGE_SUB_TYPE.EX_STORYONLY:
+							type = STAGE_SUB_TYPE.EX;
+							break;
+					}
+				}
 			} else {
 				const offsetX = ((y - 1) % 2) * vw / 2;
 

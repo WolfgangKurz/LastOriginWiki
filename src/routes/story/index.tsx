@@ -20,6 +20,7 @@ import PCIcon from "@/components/pc-icon";
 import Icons from "@/components/bootstrap-icon";
 
 import style from "./style.module.scss";
+import { isStoryType } from "@/libs/Functions";
 
 type StoryKeySourceType = string | number | [string | number, number | number[]];
 type StoryKeyType = [string | number, number[]];
@@ -280,9 +281,9 @@ const Story: FunctionalComponent<StoryProps> = (props) => {
 								<strong>
 									<img
 										class={ style.NodeIcon }
-										src={ `${AssetsRoot}/world/mapicon_${r.type === STAGE_SUB_TYPE.STORY
+										src={ `${AssetsRoot}/world/mapicon_${isStoryType(r.type)
 											? 0 // temp
-											: r.type}${r.type === STAGE_SUB_TYPE.STORY ? "s" : "n"}.png`
+											: r.type}${isStoryType(r.type) ? "s" : "n"}.png`
 										}
 									/>
 									{ r.text }
@@ -291,7 +292,7 @@ const Story: FunctionalComponent<StoryProps> = (props) => {
 								<i />
 
 								<div>
-									{ r.type === STAGE_SUB_TYPE.STORY
+									{ isStoryType(r.type)
 										? <button
 											type="button"
 											class="btn btn-sm btn-stat-hp"

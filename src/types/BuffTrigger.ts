@@ -192,6 +192,7 @@ type BuffTrigger_WaveEnd = "wave_end";
 
 interface BuffTrigger_IfBuffed {
 	buffed: string | string[];
+	for?: "target";
 }
 
 /** 본인이 처치했을 때에만 */

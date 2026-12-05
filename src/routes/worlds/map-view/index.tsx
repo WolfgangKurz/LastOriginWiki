@@ -14,7 +14,7 @@ import { StoryMetadata, StorySpec } from "@/types/Story/Story";
 import { NewMapList, SubStoryUnit } from "@/libs/Const";
 import { AssetsRoot, ImageExtension } from "@/libs/Const.1";
 import { BuildClass } from "@/libs/Class";
-import { FormatNumber, isActive } from "@/libs/Functions";
+import { FormatNumber, isActive, isStoryType } from "@/libs/Functions";
 import { SetMeta } from "@/libs/Site";
 import { useTitle } from "@/libs/hooks";
 import MapPosition from "@/libs/MapPosition";
@@ -142,10 +142,10 @@ const MapView: FunctionalComponent<MapViewProps> = (props) => {
 		[props.mid, MapDB, wid, props.wid, isStory],
 	);
 
-	const Waves = useMemo(() => selected && selected.type !== STAGE_SUB_TYPE.STORY && selected.wave || [], [selected]);
+	const Waves = useMemo(() => selected && !isStoryType(selected.type) && selected.wave || [], [selected]);
 
 	const CurrentWave = useMemo((): Array<WaveEnemyInfo | null> => {
-		if (!selected || selected.type === STAGE_SUB_TYPE.STORY)
+		if (!selected || isStoryType(selected.type))
 			return new Array(9).fill(null);
 
 		if (
@@ -299,7 +299,7 @@ const MapView: FunctionalComponent<MapViewProps> = (props) => {
 	}, [MapDB, props.mid]);
 
 	const [CurrentWaveExp, CurrentSkillExp, PlayerExp] = useMemo((): [string, string, number] => {
-		if (selected && selected.type !== STAGE_SUB_TYPE.STORY) {
+		if (selected && !isStoryType(selected.type)) {
 			if (Waves[selectedWave] && Waves[selectedWave][selectedWaveIndex].e) {
 				const wave = Waves[selectedWave][selectedWaveIndex].e;
 				return [
@@ -353,7 +353,7 @@ const MapView: FunctionalComponent<MapViewProps> = (props) => {
 	}, [props.node, NodeList]);
 
 	function NodeChange (node: MapNodeEntity): void {
-		if (node.type === STAGE_SUB_TYPE.STORY)
+		if (isStoryType(node.type))
 			setCurrentTab("reward");
 		setSelectedWave(0);
 		location.route(`/worlds/${props.wid}/${props.mid}/${node ? node.text : ""}`);
@@ -580,7 +580,7 @@ const MapView: FunctionalComponent<MapViewProps> = (props) => {
 										? SubstoryName(selected.text)
 										: <span class="font-exo2">
 											{ selected.text }
-											{ selected.type === STAGE_SUB_TYPE.STORY && <>
+											{ isStoryType(selected.type) && <>
 												<Icons.CaretRightFill class="mx-1" />
 												Story
 											</> }
@@ -642,7 +642,7 @@ const MapView: FunctionalComponent<MapViewProps> = (props) => {
 														} }
 													>
 														<Icons.Book class="me-1" />
-														{ selected.type === STAGE_SUB_TYPE.STORY
+														{ isStoryType(selected.type)
 															? <>Story</>
 															: <>ED</>
 														}
@@ -662,7 +662,7 @@ const MapView: FunctionalComponent<MapViewProps> = (props) => {
 					: <></>
 				}
 
-				{ (Rewardable || (selected && selected!.type !== STAGE_SUB_TYPE.STORY)) && <div class="card mt-2">
+				{ (Rewardable || (selected && !isStoryType(selected.type))) && <div class="card mt-2">
 					<div class="card-header">
 						<ul class="nav nav-tabs card-header-tabs">
 							{ (Rewardable || true) && <li class="nav-item">
@@ -674,7 +674,7 @@ const MapView: FunctionalComponent<MapViewProps> = (props) => {
 										setCurrentTab("reward");
 									} }
 								>
-									{ selected && selected.type === STAGE_SUB_TYPE.STORY
+									{ selected && isStoryType(selected.type)
 										? <>
 											<Icons.MusicNote class="me-1" />
 											<Locale k="WORLD_VIEW_WATCH_REWARDS" />
@@ -686,7 +686,7 @@ const MapView: FunctionalComponent<MapViewProps> = (props) => {
 									}
 								</a>
 							</li> }
-							{ selected && selected.type !== STAGE_SUB_TYPE.STORY
+							{ selected && !isStoryType(selected.type)
 								? <>
 									<li class="nav-item">
 										<a
@@ -758,7 +758,7 @@ const MapView: FunctionalComponent<MapViewProps> = (props) => {
 									<Locale k="WORLD_VIEW_SELECT_NODE" />
 								</div>
 								: <div class="row">
-									{ selected && selected.type !== STAGE_SUB_TYPE.STORY
+									{ selected && !isStoryType(selected.type)
 										? <>
 											<div class="col-12 col-md-6">
 												<div class="card text-dark">

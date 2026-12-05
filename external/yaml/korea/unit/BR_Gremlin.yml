@@ -23,6 +23,30 @@ promotions:
         count: 100
       - id: RobotParts_CalculationControl
         count: 200
+  - to: 4
+    level: 80
+    favor: "80"
+    req:
+      - id: Consumable_OriginDust
+        count: 800
+      - id: Consumable_OriginDustAdv
+        count: 150
+      - id: Advanced_Module
+        count: 250
+      - id: RobotParts_ExParts
+        count: 50
+  - to: 5
+    level: 90
+    favor: "100"
+    req:
+      - id: Consumable_OriginDustAdv
+        count: 450
+      - id: Consumable_OriginDustSp
+        count: 150
+      - id: Special_Module
+        count: 100
+      - id: RobotParts_HDCalculationControl
+        count: 150
 lvLimits:
   - level: 101
     items:
@@ -495,16 +519,16 @@ stat:
       ice: 0
       lightning: 0
   - HP:
-      - 204
-      - 1885.02
+      - 254
+      - 1935.02
     ATK:
-      - 53
-      - 485.63
+      - 48
+      - 480.63
     DEF:
-      - 9
-      - 79.29
+      - 15
+      - 85.29
     SPD: 4.15
-    CRI: 7.5
+    CRI: 5
     ACC: 145
     EVA: 10
     Resist:
@@ -512,16 +536,16 @@ stat:
       ice: 0
       lightning: 0
   - HP:
-      - 254
-      - 1935.02
+      - 354
+      - 2035.02
     ATK:
-      - 70
-      - 502.63
+      - 58
+      - 490.63
     DEF:
-      - 13
-      - 83.29
-    SPD: 4.15
-    CRI: 10
+      - 25
+      - 95.29
+    SPD: 4.2
+    CRI: 5
     ACC: 150
     EVA: 12
     Resist:
@@ -529,16 +553,16 @@ stat:
       ice: 0
       lightning: 0
   - HP:
-      - 314
-      - 1995.02
+      - 454
+      - 2135.02
     ATK:
-      - 93
-      - 525.63
+      - 68
+      - 500.63
     DEF:
-      - 17
-      - 87.29
-    SPD: 4.2
-    CRI: 12.5
+      - 35
+      - 105.29
+    SPD: 4.25
+    CRI: 5
     ACC: 155
     EVA: 15
     Resist:
@@ -733,7 +757,7 @@ skills:
         - 8
         - 9
       data:
-        - rate: 1
+        - rate: 0.77
           type: 0
           range: 3
           ap: 4
@@ -763,31 +787,15 @@ skills:
                 - 2
               target: 3
               buffs:
-                - icon: BuffIcon_EVADE_DOWN
+                - icon: BuffIcon_MARKING
                   desc:
                     desc: Effect_BR_Gremlin_N_1_1
                     type: 1
-                    value: "-0.300000"
-                    level: "-0.020000"
-                  attr: 1
-                  erase:
-                    rounds: 2
-                  value:
-                    isBuff: true
-                    type: 11
-                    evade:
-                      base: -30%
-                      per: -2%
-                  overlap: 4
-                - icon: BuffIcon_MARKING
-                  desc:
-                    desc: Effect_BR_Gremlin_N_1_2
-                    type: 0
                     value: "0"
                     level: "0"
                   attr: 1
                   erase:
-                    rounds: 2
+                    rounds: 3
                   value:
                     isBuff: true
                     type: 87
@@ -795,60 +803,23 @@ skills:
                   overlap: 1
                 - icon: BuffIcon_VULNERABLE
                   desc:
-                    desc: Effect_BR_Gremlin_N_1_3
+                    desc: Effect_BR_Gremlin_N_1_2
                     type: 1
-                    value: "0.200000"
-                    level: "0.010000"
+                    value: "0.100000"
+                    level: "0.005000"
                   attr: 1
                   erase:
-                    rounds: 0
+                    rounds: 3
                   value:
                     isBuff: true
-                    chance: 0%
                     type: 48
                     damage_increase:
-                      base: 20%
-                      per: 1%
+                      base: 10%
+                      per: 0.5%
                   overlap: 4
               maxStack: 0
               overlapGroup: -1
-            - key: Effect_BR_Gremlin_N_11
-              on: attack_success
-              if:
-                - false
-                - false
-              body:
-                - 0
-                - 1
-              class:
-                - 0
-                - 1
-                - 2
-              role:
-                - 0
-                - 1
-                - 2
-              target: 3
-              buffs:
-                - icon: BuffIcon_VULNERABLE
-                  desc:
-                    desc: Effect_BR_Gremlin_N_11_1
-                    type: 1
-                    value: "0.200000"
-                    level: "0.010000"
-                  attr: 1
-                  erase:
-                    rounds: 2
-                  value:
-                    isBuff: true
-                    type: 48
-                    damage_increase:
-                      base: 20%
-                      per: 1%
-                  overlap: 4
-              maxStack: 1
-              overlapGroup: -1
-        - rate: 1.05
+        - rate: 0.847
           type: 0
           range: 3
           ap: 4
@@ -878,31 +849,15 @@ skills:
                 - 2
               target: 3
               buffs:
-                - icon: BuffIcon_EVADE_DOWN
+                - icon: BuffIcon_MARKING
                   desc:
                     desc: Effect_BR_Gremlin_N_1_1
                     type: 1
-                    value: "-0.300000"
-                    level: "-0.020000"
-                  attr: 1
-                  erase:
-                    rounds: 2
-                  value:
-                    isBuff: true
-                    type: 11
-                    evade:
-                      base: -30%
-                      per: -2%
-                  overlap: 4
-                - icon: BuffIcon_MARKING
-                  desc:
-                    desc: Effect_BR_Gremlin_N_1_2
-                    type: 0
                     value: "0"
                     level: "0"
                   attr: 1
                   erase:
-                    rounds: 2
+                    rounds: 3
                   value:
                     isBuff: true
                     type: 87
@@ -910,60 +865,23 @@ skills:
                   overlap: 1
                 - icon: BuffIcon_VULNERABLE
                   desc:
-                    desc: Effect_BR_Gremlin_N_1_3
+                    desc: Effect_BR_Gremlin_N_1_2
                     type: 1
-                    value: "0.200000"
-                    level: "0.010000"
+                    value: "0.100000"
+                    level: "0.005000"
                   attr: 1
                   erase:
-                    rounds: 0
+                    rounds: 3
                   value:
                     isBuff: true
-                    chance: 0%
                     type: 48
                     damage_increase:
-                      base: 20%
-                      per: 1%
+                      base: 10%
+                      per: 0.5%
                   overlap: 4
               maxStack: 0
               overlapGroup: -1
-            - key: Effect_BR_Gremlin_N_11
-              on: attack_success
-              if:
-                - false
-                - false
-              body:
-                - 0
-                - 1
-              class:
-                - 0
-                - 1
-                - 2
-              role:
-                - 0
-                - 1
-                - 2
-              target: 3
-              buffs:
-                - icon: BuffIcon_VULNERABLE
-                  desc:
-                    desc: Effect_BR_Gremlin_N_11_1
-                    type: 1
-                    value: "0.200000"
-                    level: "0.010000"
-                  attr: 1
-                  erase:
-                    rounds: 2
-                  value:
-                    isBuff: true
-                    type: 48
-                    damage_increase:
-                      base: 20%
-                      per: 1%
-                  overlap: 4
-              maxStack: 1
-              overlapGroup: -1
-        - rate: 1.1
+        - rate: 0.924
           type: 0
           range: 3
           ap: 4
@@ -993,31 +911,15 @@ skills:
                 - 2
               target: 3
               buffs:
-                - icon: BuffIcon_EVADE_DOWN
+                - icon: BuffIcon_MARKING
                   desc:
                     desc: Effect_BR_Gremlin_N_1_1
                     type: 1
-                    value: "-0.300000"
-                    level: "-0.020000"
-                  attr: 1
-                  erase:
-                    rounds: 2
-                  value:
-                    isBuff: true
-                    type: 11
-                    evade:
-                      base: -30%
-                      per: -2%
-                  overlap: 4
-                - icon: BuffIcon_MARKING
-                  desc:
-                    desc: Effect_BR_Gremlin_N_1_2
-                    type: 0
                     value: "0"
                     level: "0"
                   attr: 1
                   erase:
-                    rounds: 2
+                    rounds: 3
                   value:
                     isBuff: true
                     type: 87
@@ -1025,60 +927,23 @@ skills:
                   overlap: 1
                 - icon: BuffIcon_VULNERABLE
                   desc:
-                    desc: Effect_BR_Gremlin_N_1_3
+                    desc: Effect_BR_Gremlin_N_1_2
                     type: 1
-                    value: "0.200000"
-                    level: "0.010000"
+                    value: "0.100000"
+                    level: "0.005000"
                   attr: 1
                   erase:
-                    rounds: 0
+                    rounds: 3
                   value:
                     isBuff: true
-                    chance: 0%
                     type: 48
                     damage_increase:
-                      base: 20%
-                      per: 1%
+                      base: 10%
+                      per: 0.5%
                   overlap: 4
               maxStack: 0
               overlapGroup: -1
-            - key: Effect_BR_Gremlin_N_11
-              on: attack_success
-              if:
-                - false
-                - false
-              body:
-                - 0
-                - 1
-              class:
-                - 0
-                - 1
-                - 2
-              role:
-                - 0
-                - 1
-                - 2
-              target: 3
-              buffs:
-                - icon: BuffIcon_VULNERABLE
-                  desc:
-                    desc: Effect_BR_Gremlin_N_11_1
-                    type: 1
-                    value: "0.200000"
-                    level: "0.010000"
-                  attr: 1
-                  erase:
-                    rounds: 2
-                  value:
-                    isBuff: true
-                    type: 48
-                    damage_increase:
-                      base: 20%
-                      per: 1%
-                  overlap: 4
-              maxStack: 1
-              overlapGroup: -1
-        - rate: 1.15
+        - rate: 1.001
           type: 0
           range: 3
           ap: 4
@@ -1108,31 +973,15 @@ skills:
                 - 2
               target: 3
               buffs:
-                - icon: BuffIcon_EVADE_DOWN
+                - icon: BuffIcon_MARKING
                   desc:
                     desc: Effect_BR_Gremlin_N_1_1
                     type: 1
-                    value: "-0.300000"
-                    level: "-0.020000"
-                  attr: 1
-                  erase:
-                    rounds: 2
-                  value:
-                    isBuff: true
-                    type: 11
-                    evade:
-                      base: -30%
-                      per: -2%
-                  overlap: 4
-                - icon: BuffIcon_MARKING
-                  desc:
-                    desc: Effect_BR_Gremlin_N_1_2
-                    type: 0
                     value: "0"
                     level: "0"
                   attr: 1
                   erase:
-                    rounds: 2
+                    rounds: 3
                   value:
                     isBuff: true
                     type: 87
@@ -1140,60 +989,23 @@ skills:
                   overlap: 1
                 - icon: BuffIcon_VULNERABLE
                   desc:
-                    desc: Effect_BR_Gremlin_N_1_3
+                    desc: Effect_BR_Gremlin_N_1_2
                     type: 1
-                    value: "0.200000"
-                    level: "0.010000"
+                    value: "0.100000"
+                    level: "0.005000"
                   attr: 1
                   erase:
-                    rounds: 0
+                    rounds: 3
                   value:
                     isBuff: true
-                    chance: 0%
                     type: 48
                     damage_increase:
-                      base: 20%
-                      per: 1%
+                      base: 10%
+                      per: 0.5%
                   overlap: 4
               maxStack: 0
               overlapGroup: -1
-            - key: Effect_BR_Gremlin_N_11
-              on: attack_success
-              if:
-                - false
-                - false
-              body:
-                - 0
-                - 1
-              class:
-                - 0
-                - 1
-                - 2
-              role:
-                - 0
-                - 1
-                - 2
-              target: 3
-              buffs:
-                - icon: BuffIcon_VULNERABLE
-                  desc:
-                    desc: Effect_BR_Gremlin_N_11_1
-                    type: 1
-                    value: "0.200000"
-                    level: "0.010000"
-                  attr: 1
-                  erase:
-                    rounds: 2
-                  value:
-                    isBuff: true
-                    type: 48
-                    damage_increase:
-                      base: 20%
-                      per: 1%
-                  overlap: 4
-              maxStack: 1
-              overlapGroup: -1
-        - rate: 1.2
+        - rate: 1.078
           type: 0
           range: 3
           ap: 4
@@ -1223,31 +1035,15 @@ skills:
                 - 2
               target: 3
               buffs:
-                - icon: BuffIcon_EVADE_DOWN
+                - icon: BuffIcon_MARKING
                   desc:
                     desc: Effect_BR_Gremlin_N_1_1
                     type: 1
-                    value: "-0.300000"
-                    level: "-0.020000"
-                  attr: 1
-                  erase:
-                    rounds: 2
-                  value:
-                    isBuff: true
-                    type: 11
-                    evade:
-                      base: -30%
-                      per: -2%
-                  overlap: 4
-                - icon: BuffIcon_MARKING
-                  desc:
-                    desc: Effect_BR_Gremlin_N_1_2
-                    type: 0
                     value: "0"
                     level: "0"
                   attr: 1
                   erase:
-                    rounds: 2
+                    rounds: 3
                   value:
                     isBuff: true
                     type: 87
@@ -1255,60 +1051,23 @@ skills:
                   overlap: 1
                 - icon: BuffIcon_VULNERABLE
                   desc:
-                    desc: Effect_BR_Gremlin_N_1_3
+                    desc: Effect_BR_Gremlin_N_1_2
                     type: 1
-                    value: "0.200000"
-                    level: "0.010000"
+                    value: "0.100000"
+                    level: "0.005000"
                   attr: 1
                   erase:
-                    rounds: 0
+                    rounds: 3
                   value:
                     isBuff: true
-                    chance: 0%
                     type: 48
                     damage_increase:
-                      base: 20%
-                      per: 1%
+                      base: 10%
+                      per: 0.5%
                   overlap: 4
               maxStack: 0
               overlapGroup: -1
-            - key: Effect_BR_Gremlin_N_11
-              on: attack_success
-              if:
-                - false
-                - false
-              body:
-                - 0
-                - 1
-              class:
-                - 0
-                - 1
-                - 2
-              role:
-                - 0
-                - 1
-                - 2
-              target: 3
-              buffs:
-                - icon: BuffIcon_VULNERABLE
-                  desc:
-                    desc: Effect_BR_Gremlin_N_11_1
-                    type: 1
-                    value: "0.200000"
-                    level: "0.010000"
-                  attr: 1
-                  erase:
-                    rounds: 2
-                  value:
-                    isBuff: true
-                    type: 48
-                    damage_increase:
-                      base: 20%
-                      per: 1%
-                  overlap: 4
-              maxStack: 1
-              overlapGroup: -1
-        - rate: 1.25
+        - rate: 1.155
           type: 0
           range: 3
           ap: 4
@@ -1338,31 +1097,15 @@ skills:
                 - 2
               target: 3
               buffs:
-                - icon: BuffIcon_EVADE_DOWN
+                - icon: BuffIcon_MARKING
                   desc:
                     desc: Effect_BR_Gremlin_N_1_1
                     type: 1
-                    value: "-0.300000"
-                    level: "-0.020000"
-                  attr: 1
-                  erase:
-                    rounds: 2
-                  value:
-                    isBuff: true
-                    type: 11
-                    evade:
-                      base: -30%
-                      per: -2%
-                  overlap: 4
-                - icon: BuffIcon_MARKING
-                  desc:
-                    desc: Effect_BR_Gremlin_N_1_2
-                    type: 0
                     value: "0"
                     level: "0"
                   attr: 1
                   erase:
-                    rounds: 2
+                    rounds: 3
                   value:
                     isBuff: true
                     type: 87
@@ -1370,60 +1113,23 @@ skills:
                   overlap: 1
                 - icon: BuffIcon_VULNERABLE
                   desc:
-                    desc: Effect_BR_Gremlin_N_1_3
+                    desc: Effect_BR_Gremlin_N_1_2
                     type: 1
-                    value: "0.200000"
-                    level: "0.010000"
+                    value: "0.100000"
+                    level: "0.005000"
                   attr: 1
                   erase:
-                    rounds: 0
+                    rounds: 3
                   value:
                     isBuff: true
-                    chance: 0%
                     type: 48
                     damage_increase:
-                      base: 20%
-                      per: 1%
+                      base: 10%
+                      per: 0.5%
                   overlap: 4
               maxStack: 0
               overlapGroup: -1
-            - key: Effect_BR_Gremlin_N_11
-              on: attack_success
-              if:
-                - false
-                - false
-              body:
-                - 0
-                - 1
-              class:
-                - 0
-                - 1
-                - 2
-              role:
-                - 0
-                - 1
-                - 2
-              target: 3
-              buffs:
-                - icon: BuffIcon_VULNERABLE
-                  desc:
-                    desc: Effect_BR_Gremlin_N_11_1
-                    type: 1
-                    value: "0.200000"
-                    level: "0.010000"
-                  attr: 1
-                  erase:
-                    rounds: 2
-                  value:
-                    isBuff: true
-                    type: 48
-                    damage_increase:
-                      base: 20%
-                      per: 1%
-                  overlap: 4
-              maxStack: 1
-              overlapGroup: -1
-        - rate: 1.3
+        - rate: 1.232
           type: 0
           range: 3
           ap: 4
@@ -1453,31 +1159,15 @@ skills:
                 - 2
               target: 3
               buffs:
-                - icon: BuffIcon_EVADE_DOWN
+                - icon: BuffIcon_MARKING
                   desc:
                     desc: Effect_BR_Gremlin_N_1_1
                     type: 1
-                    value: "-0.300000"
-                    level: "-0.020000"
-                  attr: 1
-                  erase:
-                    rounds: 2
-                  value:
-                    isBuff: true
-                    type: 11
-                    evade:
-                      base: -30%
-                      per: -2%
-                  overlap: 4
-                - icon: BuffIcon_MARKING
-                  desc:
-                    desc: Effect_BR_Gremlin_N_1_2
-                    type: 0
                     value: "0"
                     level: "0"
                   attr: 1
                   erase:
-                    rounds: 2
+                    rounds: 3
                   value:
                     isBuff: true
                     type: 87
@@ -1485,60 +1175,23 @@ skills:
                   overlap: 1
                 - icon: BuffIcon_VULNERABLE
                   desc:
-                    desc: Effect_BR_Gremlin_N_1_3
+                    desc: Effect_BR_Gremlin_N_1_2
                     type: 1
-                    value: "0.200000"
-                    level: "0.010000"
+                    value: "0.100000"
+                    level: "0.005000"
                   attr: 1
                   erase:
-                    rounds: 0
+                    rounds: 3
                   value:
                     isBuff: true
-                    chance: 0%
                     type: 48
                     damage_increase:
-                      base: 20%
-                      per: 1%
+                      base: 10%
+                      per: 0.5%
                   overlap: 4
               maxStack: 0
               overlapGroup: -1
-            - key: Effect_BR_Gremlin_N_11
-              on: attack_success
-              if:
-                - false
-                - false
-              body:
-                - 0
-                - 1
-              class:
-                - 0
-                - 1
-                - 2
-              role:
-                - 0
-                - 1
-                - 2
-              target: 3
-              buffs:
-                - icon: BuffIcon_VULNERABLE
-                  desc:
-                    desc: Effect_BR_Gremlin_N_11_1
-                    type: 1
-                    value: "0.200000"
-                    level: "0.010000"
-                  attr: 1
-                  erase:
-                    rounds: 2
-                  value:
-                    isBuff: true
-                    type: 48
-                    damage_increase:
-                      base: 20%
-                      per: 1%
-                  overlap: 4
-              maxStack: 1
-              overlapGroup: -1
-        - rate: 1.35
+        - rate: 1.309
           type: 0
           range: 3
           ap: 4
@@ -1568,31 +1221,15 @@ skills:
                 - 2
               target: 3
               buffs:
-                - icon: BuffIcon_EVADE_DOWN
+                - icon: BuffIcon_MARKING
                   desc:
                     desc: Effect_BR_Gremlin_N_1_1
                     type: 1
-                    value: "-0.300000"
-                    level: "-0.020000"
-                  attr: 1
-                  erase:
-                    rounds: 2
-                  value:
-                    isBuff: true
-                    type: 11
-                    evade:
-                      base: -30%
-                      per: -2%
-                  overlap: 4
-                - icon: BuffIcon_MARKING
-                  desc:
-                    desc: Effect_BR_Gremlin_N_1_2
-                    type: 0
                     value: "0"
                     level: "0"
                   attr: 1
                   erase:
-                    rounds: 2
+                    rounds: 3
                   value:
                     isBuff: true
                     type: 87
@@ -1600,60 +1237,23 @@ skills:
                   overlap: 1
                 - icon: BuffIcon_VULNERABLE
                   desc:
-                    desc: Effect_BR_Gremlin_N_1_3
+                    desc: Effect_BR_Gremlin_N_1_2
                     type: 1
-                    value: "0.200000"
-                    level: "0.010000"
+                    value: "0.100000"
+                    level: "0.005000"
                   attr: 1
                   erase:
-                    rounds: 0
+                    rounds: 3
                   value:
                     isBuff: true
-                    chance: 0%
                     type: 48
                     damage_increase:
-                      base: 20%
-                      per: 1%
+                      base: 10%
+                      per: 0.5%
                   overlap: 4
               maxStack: 0
               overlapGroup: -1
-            - key: Effect_BR_Gremlin_N_11
-              on: attack_success
-              if:
-                - false
-                - false
-              body:
-                - 0
-                - 1
-              class:
-                - 0
-                - 1
-                - 2
-              role:
-                - 0
-                - 1
-                - 2
-              target: 3
-              buffs:
-                - icon: BuffIcon_VULNERABLE
-                  desc:
-                    desc: Effect_BR_Gremlin_N_11_1
-                    type: 1
-                    value: "0.200000"
-                    level: "0.010000"
-                  attr: 1
-                  erase:
-                    rounds: 2
-                  value:
-                    isBuff: true
-                    type: 48
-                    damage_increase:
-                      base: 20%
-                      per: 1%
-                  overlap: 4
-              maxStack: 1
-              overlapGroup: -1
-        - rate: 1.4
+        - rate: 1.386
           type: 0
           range: 3
           ap: 4
@@ -1683,31 +1283,15 @@ skills:
                 - 2
               target: 3
               buffs:
-                - icon: BuffIcon_EVADE_DOWN
+                - icon: BuffIcon_MARKING
                   desc:
                     desc: Effect_BR_Gremlin_N_1_1
                     type: 1
-                    value: "-0.300000"
-                    level: "-0.020000"
-                  attr: 1
-                  erase:
-                    rounds: 2
-                  value:
-                    isBuff: true
-                    type: 11
-                    evade:
-                      base: -30%
-                      per: -2%
-                  overlap: 4
-                - icon: BuffIcon_MARKING
-                  desc:
-                    desc: Effect_BR_Gremlin_N_1_2
-                    type: 0
                     value: "0"
                     level: "0"
                   attr: 1
                   erase:
-                    rounds: 2
+                    rounds: 3
                   value:
                     isBuff: true
                     type: 87
@@ -1715,60 +1299,23 @@ skills:
                   overlap: 1
                 - icon: BuffIcon_VULNERABLE
                   desc:
-                    desc: Effect_BR_Gremlin_N_1_3
+                    desc: Effect_BR_Gremlin_N_1_2
                     type: 1
-                    value: "0.200000"
-                    level: "0.010000"
+                    value: "0.100000"
+                    level: "0.005000"
                   attr: 1
                   erase:
-                    rounds: 0
+                    rounds: 3
                   value:
                     isBuff: true
-                    chance: 0%
                     type: 48
                     damage_increase:
-                      base: 20%
-                      per: 1%
+                      base: 10%
+                      per: 0.5%
                   overlap: 4
               maxStack: 0
               overlapGroup: -1
-            - key: Effect_BR_Gremlin_N_11
-              on: attack_success
-              if:
-                - false
-                - false
-              body:
-                - 0
-                - 1
-              class:
-                - 0
-                - 1
-                - 2
-              role:
-                - 0
-                - 1
-                - 2
-              target: 3
-              buffs:
-                - icon: BuffIcon_VULNERABLE
-                  desc:
-                    desc: Effect_BR_Gremlin_N_11_1
-                    type: 1
-                    value: "0.200000"
-                    level: "0.010000"
-                  attr: 1
-                  erase:
-                    rounds: 2
-                  value:
-                    isBuff: true
-                    type: 48
-                    damage_increase:
-                      base: 20%
-                      per: 1%
-                  overlap: 4
-              maxStack: 1
-              overlapGroup: -1
-        - rate: 1.45
+        - rate: 1.463
           type: 0
           range: 3
           ap: 4
@@ -1798,31 +1345,15 @@ skills:
                 - 2
               target: 3
               buffs:
-                - icon: BuffIcon_EVADE_DOWN
+                - icon: BuffIcon_MARKING
                   desc:
                     desc: Effect_BR_Gremlin_N_1_1
                     type: 1
-                    value: "-0.300000"
-                    level: "-0.020000"
-                  attr: 1
-                  erase:
-                    rounds: 2
-                  value:
-                    isBuff: true
-                    type: 11
-                    evade:
-                      base: -30%
-                      per: -2%
-                  overlap: 4
-                - icon: BuffIcon_MARKING
-                  desc:
-                    desc: Effect_BR_Gremlin_N_1_2
-                    type: 0
                     value: "0"
                     level: "0"
                   attr: 1
                   erase:
-                    rounds: 2
+                    rounds: 3
                   value:
                     isBuff: true
                     type: 87
@@ -1830,58 +1361,21 @@ skills:
                   overlap: 1
                 - icon: BuffIcon_VULNERABLE
                   desc:
-                    desc: Effect_BR_Gremlin_N_1_3
+                    desc: Effect_BR_Gremlin_N_1_2
                     type: 1
-                    value: "0.200000"
-                    level: "0.010000"
+                    value: "0.100000"
+                    level: "0.005000"
                   attr: 1
                   erase:
-                    rounds: 0
+                    rounds: 3
                   value:
                     isBuff: true
-                    chance: 0%
                     type: 48
                     damage_increase:
-                      base: 20%
-                      per: 1%
+                      base: 10%
+                      per: 0.5%
                   overlap: 4
               maxStack: 0
-              overlapGroup: -1
-            - key: Effect_BR_Gremlin_N_11
-              on: attack_success
-              if:
-                - false
-                - false
-              body:
-                - 0
-                - 1
-              class:
-                - 0
-                - 1
-                - 2
-              role:
-                - 0
-                - 1
-                - 2
-              target: 3
-              buffs:
-                - icon: BuffIcon_VULNERABLE
-                  desc:
-                    desc: Effect_BR_Gremlin_N_11_1
-                    type: 1
-                    value: "0.200000"
-                    level: "0.010000"
-                  attr: 1
-                  erase:
-                    rounds: 2
-                  value:
-                    isBuff: true
-                    type: 48
-                    damage_increase:
-                      base: 20%
-                      per: 1%
-                  overlap: 4
-              maxStack: 1
               overlapGroup: -1
     values:
       index:
@@ -1896,19 +1390,10 @@ skills:
         - 0
         - 0
       data:
-        - - icon: BuffIcon_EVADE_DOWN
+        - - icon: BuffIcon_MARKING
             desc:
               desc: Effect_BR_Gremlin_N_1_1
               type: 1
-              value: "-0.300000"
-              level: "-0.020000"
-            base: -0.3
-            per: -0.02
-            chance: 1
-          - icon: BuffIcon_MARKING
-            desc:
-              desc: Effect_BR_Gremlin_N_1_2
-              type: 0
               value: "0"
               level: "0"
             base: 0
@@ -1916,56 +1401,53 @@ skills:
             chance: 1
           - icon: BuffIcon_VULNERABLE
             desc:
-              desc: Effect_BR_Gremlin_N_1_3
+              desc: Effect_BR_Gremlin_N_1_2
               type: 1
-              value: "0.200000"
-              level: "0.010000"
-            base: 0.2
-            per: 0.01
-            chance: 0
-          - icon: BuffIcon_VULNERABLE
-            desc:
-              desc: Effect_BR_Gremlin_N_11_1
-              type: 1
-              value: "0.200000"
-              level: "0.010000"
-            base: 0.2
-            per: 0.01
+              value: "0.100000"
+              level: "0.005000"
+            base: 0.1
+            per: 0.005
             chance: 1
     desc:
-      KR: 서브 머신건으로 <dmg elem="physics" />를 주고, 2라운드 동안 대상의 <sec typ="buff"><buff typ="EVADE_DOWN" /> 회피 <val idx="0" r /></sec>를 낮추며 <sec typ="buff"><buff typ="MARKING" /> 표식</sec>으로 설정해 <sec typ="buff"><buff typ="VULNERABLE" /> 받는 피해 <val idx="3" r /></sec>가 증가하는 상태로 만듭니다.
-      EN: Deals <dmg elem="physics" /> with a submachine gun, lowers the target's <sec typ="buff"><buff typ="EVADE_DOWN" /> EVA <val idx="0" r /></sec> for 2 rounds, and sets them as <sec typ="buff"><buff typ="MARKING" /> Marked</sec>, causing <sec typ="buff"><buff typ="VULNERABLE" /> received damage <val idx="3" r /></sec> to increase.
-      JP: サブマシンガンで<dmg elem="physics" />を与え、2ラウンドの間、対象の<sec typ="buff"><buff typ="EVADE_DOWN" />回避 <val idx="0" r /></sec>を低下させ、<sec typ="buff"><buff typ="MARKING" />標的</sec>に設定して<sec typ="buff"><buff typ="VULNERABLE" />受けるダメージ <val idx="3" r /></sec>が増加する状態にします。
-      TC: 以衝鋒槍造成<dmg elem="physics" />，在2回合內降低目標的<sec typ="buff"><buff typ="EVADE_DOWN" />迴避 <val idx="0" r /></sec>，並設定為<sec typ="buff"><buff typ="MARKING" />標記</sec>，使其進入<sec typ="buff"><buff typ="VULNERABLE" />所受傷害 <val idx="3" r /></sec>增加狀態。
+      KR: |-
+        서브 머신건으로 단일 대상에게 <dmg elem="physics" />를 줍니다.
+        <sec typ="cond">적중 시</sec>, 3라운드 동안 대상에게 <sec typ="buff"><buff typ="MARKING" /> 표식</sec>을 부여하고 <sec typ="buff"><buff typ="VULNERABLE" /> 받는 피해 <val idx="1" r /></sec>를 증가시킵니다.
+      EN: |-
+        Deals <dmg elem="physics" /> to a single target with a submachine gun.
+        <sec typ="cond">On hit</sec>, for 3 rounds, applies <sec typ="buff"><buff typ="MARKING" /> Mark</sec> to the target and increases its <sec typ="buff"><buff typ="VULNERABLE" /> Damage Taken <val idx="1" r /></sec>.
+      JP: |-
+        サブマシンガンで単一対象に<dmg elem="physics" />を与えます。
+        <sec typ="cond">命中時</sec>、3ラウンドの間、対象に<sec typ="buff"><buff typ="MARKING" /> 標的</sec>を付与し、<sec typ="buff"><buff typ="VULNERABLE" /> 受けるダメージ <val idx="1" r /></sec>を増加させます。
+      TC: |-
+        以衝鋒槍對單一目標造成<dmg elem="physics" />。
+        <sec typ="cond">命中時</sec>，3回合內對目標施加<sec typ="buff"><buff typ="MARKING" /> 標記</sec>，並使其<sec typ="buff"><buff typ="VULNERABLE" /> 所受傷害 <val idx="1" r /></sec>增加。
   "2":
     key: "2"
     icon: SetTurret
     target: team
     delayed: false
-    target_ground: true
+    target_ground: false
     buffs:
       index:
         - 0
-        - 1
-        - 2
-        - 3
-        - 4
-        - 5
-        - 6
-        - 7
-        - 8
-        - 9
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
       data:
         - rate: 0
           type: 0
-          range: 15
+          range: 6
           ap: 6
           grid: 0,0,0,0,1,0,0,0,0
-          summon:
-            char: SUMMON_SU_AMG11_N
-            lv: 1
+          summon: null
           use: null
-          enabled: false
+          enabled: true
           dismiss_guard: false
           acc_bonus: 0
           buff_rate: 100
@@ -1984,28 +1466,28 @@ skills:
                 - 1
                 - 2
               role:
-                - 0
                 - 1
-                - 2
-              target: 0
-              buffs: []
-              maxStack: 0
+              target: 1
+              buffs:
+                - icon: BuffIcon_SKILL_UP
+                  desc:
+                    desc: Effect_BR_Gremlin_N_2_1
+                    type: 1
+                    value: "0.200000"
+                    level: "0.020000"
+                  attr: 0
+                  erase:
+                    rounds: 3
+                  value:
+                    isBuff: true
+                    type: 106
+                    skill_ratio:
+                      base: 20%
+                      per: 2%
+                  overlap: 4
+              maxStack: 1
               overlapGroup: -1
-        - rate: 0
-          type: 0
-          range: 15
-          ap: 5
-          grid: 0,0,0,0,1,0,0,0,0
-          summon:
-            char: SUMMON_SU_AMG11_N
-            lv: 3
-          use: null
-          enabled: false
-          dismiss_guard: false
-          acc_bonus: 0
-          buff_rate: 100
-          buffs:
-            - key: Effect_BR_Gremlin_N_2
+            - key: Effect_BR_Gremlin_N_21
               on:
                 after: use_skill
               if:
@@ -2020,31 +1502,34 @@ skills:
                 - 2
               role:
                 - 0
-                - 1
                 - 2
-              target: 0
-              buffs: []
-              maxStack: 0
+              target: 1
+              buffs:
+                - icon: BuffIcon_SKILL_UP
+                  desc:
+                    desc: Effect_BR_Gremlin_N_21_1
+                    type: 1
+                    value: "0.400000"
+                    level: "0.040000"
+                  attr: 0
+                  erase:
+                    rounds: 3
+                  value:
+                    isBuff: true
+                    type: 106
+                    skill_ratio:
+                      base: 40%
+                      per: 4%
+                  overlap: 4
+              maxStack: 1
               overlapGroup: -1
-        - rate: 0
-          type: 0
-          range: 15
-          ap: 5
-          grid: 0,0,0,0,1,0,0,0,0
-          summon:
-            char: SUMMON_SU_AMG11_N
-            lv: 7
-          use: null
-          enabled: false
-          dismiss_guard: false
-          acc_bonus: 0
-          buff_rate: 100
-          buffs:
-            - key: Effect_BR_Gremlin_N_2
+            - key: Effect_BR_Gremlin_N_22
               on:
                 after: use_skill
               if:
-                - false
+                - target:
+                    - Char_BR_Valkyrie_N
+                    - Char_BR_Nymph_N
                 - false
               body:
                 - 0
@@ -2054,32 +1539,39 @@ skills:
                 - 1
                 - 2
               role:
-                - 0
                 - 1
-                - 2
-              target: 0
-              buffs: []
-              maxStack: 0
+              target: 1
+              buffs:
+                - icon: BuffIcon_SKILL_UP
+                  desc:
+                    desc: Effect_BR_Gremlin_N_22_1
+                    type: 1
+                    value: "0.200000"
+                    level: "0.020000"
+                  attr: 0
+                  erase:
+                    rounds: 3
+                  value:
+                    isBuff: true
+                    type: 106
+                    skill_ratio:
+                      base: 20%
+                      per: 2%
+                  overlap: 4
+              maxStack: 1
               overlapGroup: -1
-        - rate: 0
-          type: 0
-          range: 15
-          ap: 5
-          grid: 0,0,0,0,1,0,0,0,0
-          summon:
-            char: SUMMON_SU_AMG11_N
-            lv: 13
-          use: null
-          enabled: false
-          dismiss_guard: false
-          acc_bonus: 0
-          buff_rate: 100
-          buffs:
-            - key: Effect_BR_Gremlin_N_2
+            - key: Effect_BR_Gremlin_N_52
               on:
                 after: use_skill
               if:
-                - false
+                - on:
+                    target: squad
+                    func: OR
+                    select:
+                      - Effect_BR_Gremlin_N_5
+                      - Effect_BR_Gremlin_N_51
+                      - Effect_BR_Gremlin_N_53
+                    attr: 6
                 - false
               body:
                 - 0
@@ -2092,218 +1584,24 @@ skills:
                 - 0
                 - 1
                 - 2
-              target: 0
-              buffs: []
-              maxStack: 0
-              overlapGroup: -1
-        - rate: 0
-          type: 0
-          range: 15
-          ap: 5
-          grid: 0,0,0,0,1,0,0,0,0
-          summon:
-            char: SUMMON_SU_AMG11_N2
-            lv: 21
-          use: null
-          enabled: false
-          dismiss_guard: false
-          acc_bonus: 0
-          buff_rate: 100
-          buffs:
-            - key: Effect_BR_Gremlin_N_2
-              on:
-                after: use_skill
-              if:
-                - false
-                - false
-              body:
-                - 0
-                - 1
-              class:
-                - 0
-                - 1
-                - 2
-              role:
-                - 0
-                - 1
-                - 2
-              target: 0
-              buffs: []
-              maxStack: 0
-              overlapGroup: -1
-        - rate: 0
-          type: 0
-          range: 15
-          ap: 5
-          grid: 0,0,0,0,1,0,0,0,0
-          summon:
-            char: SUMMON_SU_AMG11_N2
-            lv: 32
-          use: null
-          enabled: false
-          dismiss_guard: false
-          acc_bonus: 0
-          buff_rate: 100
-          buffs:
-            - key: Effect_BR_Gremlin_N_2
-              on:
-                after: use_skill
-              if:
-                - false
-                - false
-              body:
-                - 0
-                - 1
-              class:
-                - 0
-                - 1
-                - 2
-              role:
-                - 0
-                - 1
-                - 2
-              target: 0
-              buffs: []
-              maxStack: 0
-              overlapGroup: -1
-        - rate: 0
-          type: 0
-          range: 15
-          ap: 5
-          grid: 0,0,0,0,1,0,0,0,0
-          summon:
-            char: SUMMON_SU_AMG11_N2
-            lv: 45
-          use: null
-          enabled: false
-          dismiss_guard: false
-          acc_bonus: 0
-          buff_rate: 100
-          buffs:
-            - key: Effect_BR_Gremlin_N_2
-              on:
-                after: use_skill
-              if:
-                - false
-                - false
-              body:
-                - 0
-                - 1
-              class:
-                - 0
-                - 1
-                - 2
-              role:
-                - 0
-                - 1
-                - 2
-              target: 0
-              buffs: []
-              maxStack: 0
-              overlapGroup: -1
-        - rate: 0
-          type: 0
-          range: 15
-          ap: 5
-          grid: 0,0,0,0,1,0,0,0,0
-          summon:
-            char: SUMMON_SU_AMG11_N2
-            lv: 60
-          use: null
-          enabled: false
-          dismiss_guard: false
-          acc_bonus: 0
-          buff_rate: 100
-          buffs:
-            - key: Effect_BR_Gremlin_N_2
-              on:
-                after: use_skill
-              if:
-                - false
-                - false
-              body:
-                - 0
-                - 1
-              class:
-                - 0
-                - 1
-                - 2
-              role:
-                - 0
-                - 1
-                - 2
-              target: 0
-              buffs: []
-              maxStack: 0
-              overlapGroup: -1
-        - rate: 0
-          type: 0
-          range: 15
-          ap: 5
-          grid: 0,0,0,0,1,0,0,0,0
-          summon:
-            char: SUMMON_SU_AMG11_N2
-            lv: 77
-          use: null
-          enabled: false
-          dismiss_guard: false
-          acc_bonus: 0
-          buff_rate: 100
-          buffs:
-            - key: Effect_BR_Gremlin_N_2
-              on:
-                after: use_skill
-              if:
-                - false
-                - false
-              body:
-                - 0
-                - 1
-              class:
-                - 0
-                - 1
-                - 2
-              role:
-                - 0
-                - 1
-                - 2
-              target: 0
-              buffs: []
-              maxStack: 0
-              overlapGroup: -1
-        - rate: 0
-          type: 0
-          range: 15
-          ap: 5
-          grid: 0,0,0,0,1,0,0,0,0
-          summon:
-            char: SUMMON_SU_AMG11_N2
-            lv: 99
-          use: null
-          enabled: false
-          dismiss_guard: false
-          acc_bonus: 0
-          buff_rate: 100
-          buffs:
-            - key: Effect_BR_Gremlin_N_2
-              on:
-                after: use_skill
-              if:
-                - false
-                - false
-              body:
-                - 0
-                - 1
-              class:
-                - 0
-                - 1
-                - 2
-              role:
-                - 0
-                - 1
-                - 2
-              target: 0
-              buffs: []
+              target: 1
+              buffs:
+                - icon: BuffIcon_AP_UP
+                  desc:
+                    desc: Effect_BR_Gremlin_N_52_1
+                    type: 0
+                    value: "2"
+                    level: "0.100000"
+                  attr: 0
+                  erase:
+                    rounds: 0
+                  value:
+                    isBuff: true
+                    type: 20
+                    ap:
+                      base: 2
+                      per: 0.1
+                  overlap: 4
               maxStack: 0
               overlapGroup: -1
     values:
@@ -2319,34 +1617,65 @@ skills:
         - 0
         - 0
       data:
-        - []
+        - - icon: BuffIcon_SKILL_UP
+            desc:
+              desc: Effect_BR_Gremlin_N_2_1
+              type: 1
+              value: "0.200000"
+              level: "0.020000"
+            base: 0.2
+            per: 0.02
+            chance: 1
+          - icon: BuffIcon_SKILL_UP
+            desc:
+              desc: Effect_BR_Gremlin_N_21_1
+              type: 1
+              value: "0.400000"
+              level: "0.040000"
+            base: 0.4
+            per: 0.04
+            chance: 1
+          - icon: BuffIcon_SKILL_UP
+            desc:
+              desc: Effect_BR_Gremlin_N_22_1
+              type: 1
+              value: "0.200000"
+              level: "0.020000"
+            base: 0.2
+            per: 0.02
+            chance: 1
+          - icon: BuffIcon_AP_UP
+            desc:
+              desc: Effect_BR_Gremlin_N_52_1
+              type: 0
+              value: "2"
+              level: "0.100000"
+            base: 2
+            per: 0.1
+            chance: 1
     desc:
       KR: |-
-        아군 진영의 빈 지점에 최대 사거리가 4이며, 도발 기능을 가진 <sec>AMG-11 터렛</sec>을 설치합니다.
-        터렛은 자동으로 적을 공격하며, 1개만 설치할 수 있습니다.
-        <sec>스킬 레벨 5부터는 최대 2개 까지 설치할 수 있으며, 스킬 레벨이 높아질수록 소모 AP가 감소합니다.</sec>
-        <sec>소환 스킬은 <sec typ="buff"><buff typ="RANGE_DOWN" /> 사거리 감소</sec> 효과에 영향받지 않습니다.</sec>
+        대상 아군의 공격을 도와줄 AMG-11 터렛을 설치합니다.
+        <sec typ="cond">스킬 사용 시</sec>, 3라운드 동안 대상의 <sec typ="dmg"><buff typ="SKILL_UP" /> 스킬 위력 <val idx="0" r /></sec>가 증가합니다. <sec>(중첩 불가)</sec>
+        <sec typ="cond">대상이 보호기 / 지원기</sec>이거나 <sec typ="cond"><cmt t="시스터즈 오브 발할라"><import name="Walhalla" /></cmt> 소속인 경우</sec>, 효과 수치가 <sec typ="buff">두 배로 증폭</sec>됩니다.
       EN: |-
-        Installs an <sec>AMG-11 Turret</sec> with maximum range 4 and a provoke function on an empty tile in the allied field.
-        The turret automatically attacks enemies, and only 1 can be installed.
-        <sec>From Skill Level 5, up to 2 can be installed, and AP cost decreases as skill level increases.</sec>
-        <sec>Summon skills are not affected by <sec typ="buff"><buff typ="RANGE_DOWN" /> Range Decrease</sec> effects.</sec>
+        Installs an AMG-11 turret that supports the target ally's attacks.
+        <sec typ="cond">When using the skill</sec>, for 3 rounds, increases the target's <sec typ="dmg"><buff typ="SKILL_UP" /> Skill Power <val idx="0" r /></sec>. <sec>(Does not stack)</sec>
+        <sec typ="cond">If the target is a Defender / Supporter</sec> or <sec typ="cond">belongs to <cmt t="Sisters of Valhalla"><import name="Walhalla" /></cmt></sec>, the effect value is <sec typ="buff">doubled</sec>.
       JP: |-
-        味方陣営の空き地点に、最大射程が4で挑発機能を持つ<sec>AMG-11タレット</sec>を設置します。
-        タレットは自動で敵を攻撃し、1個だけ設置できます。
-        <sec>スキルレベル5からは最大2個まで設置でき、スキルレベルが上がるほど消費APが減少します。</sec>
-        <sec>召喚スキルは<sec typ="buff"><buff typ="RANGE_DOWN" />射程減少</sec>効果の影響を受けません。</sec>
+        対象の味方の攻撃を支援するAMG-11砲塔を設置します。
+        <sec typ="cond">スキル使用時</sec>、3ラウンドの間、対象の<sec typ="dmg"><buff typ="SKILL_UP" /> スキル威力 <val idx="0" r /></sec>を増加させます。<sec>(重複不可)</sec>
+        <sec typ="cond">対象が保護機 / 支援機</sec>、または<sec typ="cond"><cmt t="シスターズ・オブ・ヴァルハラ"><import name="Walhalla" /></cmt>所属の場合</sec>、効果量が<sec typ="buff">2倍に増幅</sec>されます。
       TC: |-
-        在友軍陣地的空位設置最大射程為4、具挑釁功能的<sec>AMG-11砲塔</sec>。
-        砲塔會自動攻擊敵人，且只能設置1個。
-        <sec>技能等級5起最多可設置2個，技能等級越高消耗AP越少。</sec>
-        <sec>召喚技能不受<sec typ="buff"><buff typ="RANGE_DOWN" />射程降低</sec>效果影響。</sec>
+        設置協助目標友軍攻擊的AMG-11砲塔。
+        <sec typ="cond">使用技能時</sec>，3回合內使目標的<sec typ="dmg"><buff typ="SKILL_UP" /> 技能威力 <val idx="0" r /></sec>增加。<sec>(無法疊加)</sec>
+        <sec typ="cond">目標為保護機 / 支援機</sec>或<sec typ="cond">隸屬於<cmt t="瓦爾哈拉姐妹"><import name="Walhalla" /></cmt>時</sec>，效果數值<sec typ="buff">增幅為兩倍</sec>。
   "3":
     key: "3"
     icon: P.TeamAtkBuff
     target: team
     delayed: false
-    target_ground: false
+    target_ground: true
     leastGrade: 3
     buffs:
       index:
@@ -2359,13 +1688,13 @@ skills:
         - 0
         - 0
         - 0
-        - 1
+        - 0
       data:
         - rate: 0
           type: 0
           range: 0
           ap: 0
-          grid: 0,1,0,0,0,0,0,1,0
+          grid: 1,1,1,1,0,1,1,1,1
           summon: null
           use: null
           enabled: true
@@ -2411,7 +1740,7 @@ skills:
                   desc:
                     desc: Effect_BR_Gremlin_N_3_2
                     type: 1
-                    value: "0.050000"
+                    value: "0.150000"
                     level: "0.010000"
                   attr: 0
                   erase:
@@ -2420,7 +1749,7 @@ skills:
                     isBuff: true
                     type: 9
                     critical:
-                      base: 5%
+                      base: 15%
                       per: 1%
                   overlap: 4
                 - icon: BuffIcon_RANGE_DOWN
@@ -2431,7 +1760,7 @@ skills:
                     level: "0"
                   attr: 0
                   erase:
-                    rounds: 0
+                    rounds: 1
                   value:
                     isBuff: true
                     chance: 0%
@@ -2440,60 +1769,33 @@ skills:
                       base: -1
                       per: 0
                   overlap: 4
-              maxStack: 0
-              overlapGroup: -1
-            - key: Effect_BR_Gremlin_N_12
-              on: round
-              if:
-                - false
-                - false
-              body:
-                - 0
-                - 1
-              class:
-                - 0
-                - 1
-                - 2
-              role:
-                - 0
-                - 1
-                - 2
-              target: 2
-              buffs:
-                - icon: BuffIcon_RANGE_DOWN
+                - icon: BuffIcon_IMMUNITY_DEBUFF
                   desc:
-                    desc: Effect_BR_Gremlin_N_12_1
-                    type: 0
-                    value: "-1"
+                    desc: Effect_BR_Gremlin_N_3_4
+                    type: 1
+                    value: "55"
                     level: "0"
-                  attr: 3
+                  attr: 0
                   erase:
                     rounds: 1
                   value:
                     isBuff: true
-                    type: 55
-                    range:
-                      base: -1
-                      per: 0
+                    chance: 0%
+                    type: 101
+                    debuff_immune: 55
                   overlap: 4
-              maxStack: 1
+              maxStack: 0
               overlapGroup: -1
-        - rate: 0
-          type: 0
-          range: 0
-          ap: 0
-          grid: 0,1,0,1,0,1,0,1,0
-          summon: null
-          use: null
-          enabled: true
-          dismiss_guard: false
-          acc_bonus: 0
-          buff_rate: 100
-          buffs:
-            - key: Effect_BR_Gremlin_N_3
+            - key: Effect_BR_Gremlin_N_31
               on: round
               if:
-                - false
+                - on:
+                    target: squad
+                    func: OR
+                    select:
+                      - Effect_BR_Leona_N_4
+                      - Effect_BUFF_QMObserver_N_1
+                    attr: 6
                 - false
               body:
                 - 0
@@ -2510,7 +1812,7 @@ skills:
               buffs:
                 - icon: BuffIcon_ATK_UP
                   desc:
-                    desc: Effect_BR_Gremlin_N_3_1
+                    desc: Effect_BR_Gremlin_N_31_1
                     type: 1
                     value: "0.150000"
                     level: "0.010000"
@@ -2526,9 +1828,9 @@ skills:
                   overlap: 4
                 - icon: BuffIcon_CRITICAL_UP
                   desc:
-                    desc: Effect_BR_Gremlin_N_3_2
+                    desc: Effect_BR_Gremlin_N_31_2
                     type: 1
-                    value: "0.050000"
+                    value: "0.150000"
                     level: "0.010000"
                   attr: 0
                   erase:
@@ -2537,21 +1839,44 @@ skills:
                     isBuff: true
                     type: 9
                     critical:
-                      base: 5%
+                      base: 15%
                       per: 1%
                   overlap: 4
+              maxStack: 0
+              overlapGroup: -1
+            - key: Effect_BR_Gremlin_N_32
+              on: round
+              if:
+                - in_squad_buff:
+                    - Effect_BR_Leona_N_4
+                    - Effect_BUFF_QMObserver_N_1
+                  count:
+                    - 0
+                - false
+              body:
+                - 0
+                - 1
+              class:
+                - 0
+                - 1
+                - 2
+              role:
+                - 0
+                - 1
+                - 2
+              target: 2
+              buffs:
                 - icon: BuffIcon_RANGE_DOWN
                   desc:
-                    desc: Effect_BR_Gremlin_N_3_3
+                    desc: Effect_BR_Gremlin_N_32_1
                     type: 0
                     value: "-1"
                     level: "0"
-                  attr: 0
+                  attr: 3
                   erase:
-                    rounds: 0
+                    rounds: 1
                   value:
                     isBuff: true
-                    chance: 0%
                     type: 55
                     range:
                       base: -1
@@ -2559,7 +1884,7 @@ skills:
                   overlap: 4
               maxStack: 0
               overlapGroup: -1
-            - key: Effect_BR_Gremlin_N_12
+            - key: Effect_BR_Gremlin_N_33
               on: round
               if:
                 - false
@@ -2577,23 +1902,21 @@ skills:
                 - 2
               target: 2
               buffs:
-                - icon: BuffIcon_RANGE_DOWN
+                - icon: BuffIcon_IMMUNITY_DEBUFF
                   desc:
-                    desc: Effect_BR_Gremlin_N_12_1
-                    type: 0
-                    value: "-1"
+                    desc: Effect_BR_Gremlin_N_33_1
+                    type: 1
+                    value: "55"
                     level: "0"
-                  attr: 3
+                  attr: 0
                   erase:
                     rounds: 1
                   value:
                     isBuff: true
-                    type: 55
-                    range:
-                      base: -1
-                      per: 0
+                    type: 101
+                    debuff_immune: 55
                   overlap: 4
-              maxStack: 1
+              maxStack: 0
               overlapGroup: -1
     values:
       index:
@@ -2621,9 +1944,9 @@ skills:
             desc:
               desc: Effect_BR_Gremlin_N_3_2
               type: 1
-              value: "0.050000"
+              value: "0.150000"
               level: "0.010000"
-            base: 0.05
+            base: 0.15
             per: 0.01
             chance: 1
           - icon: BuffIcon_RANGE_DOWN
@@ -2635,32 +1958,712 @@ skills:
             base: -1
             per: 0
             chance: 0
+          - icon: BuffIcon_IMMUNITY_DEBUFF
+            desc:
+              desc: Effect_BR_Gremlin_N_3_4
+              type: 1
+              value: "55"
+              level: "0"
+            base: 55
+            per: 0
+            chance: 0
+          - icon: BuffIcon_ATK_UP
+            desc:
+              desc: Effect_BR_Gremlin_N_31_1
+              type: 1
+              value: "0.150000"
+              level: "0.010000"
+            base: 0.15
+            per: 0.01
+            chance: 1
+          - icon: BuffIcon_CRITICAL_UP
+            desc:
+              desc: Effect_BR_Gremlin_N_31_2
+              type: 1
+              value: "0.150000"
+              level: "0.010000"
+            base: 0.15
+            per: 0.01
+            chance: 1
           - icon: BuffIcon_RANGE_DOWN
             desc:
-              desc: Effect_BR_Gremlin_N_12_1
+              desc: Effect_BR_Gremlin_N_32_1
               type: 0
               value: "-1"
               level: "0"
             base: -1
             per: 0
             chance: 1
+          - icon: BuffIcon_IMMUNITY_DEBUFF
+            desc:
+              desc: Effect_BR_Gremlin_N_33_1
+              type: 1
+              value: "55"
+              level: "0"
+            base: 55
+            per: 0
+            chance: 1
     desc:
       KR: |-
-        라운드 개시 시, 주변 아군의 화기를 개조해 <sec typ="buff"><buff typ="ATK_UP" /> 공격력 <val idx="0" r /></sec> / <sec typ="buff"><buff typ="CRITICAL_UP" /> 치명타 <val idx="1" r /></sec>를 증가시키지만 <sec typ="buff"><buff typ="RANGE_DOWN" /> 사거리 <val idx="2" /></sec>를 감소시킵니다.
-        <sec typ="buff"><buff typ="RANGE_DOWN" /> 사거리 감소</sec> 효과는 <sec typ="note">기타 효과</sec>로 분류됩니다.
-        <sec>스킬 레벨 10에서 범위가 증가합니다.</sec>
+        <sec typ="cond">라운드 개시 시</sec>, 범위 내 아군의 무기를 개조해 <sec typ="buff"><buff typ="ATK_UP" /> 공격력 <val idx="0" r /></sec> / <sec typ="buff"><buff typ="CRITICAL_UP" /> 치명타 <val idx="1" r /></sec>를 증가시킵니다.
+        추가로 대상은 <sec typ="buff"><buff typ="RANGE_DOWN" /> 사거리 <val idx="6" /></sec>이(가) 감소하는 대신 <sec typ="buff"><buff typ="IMMUNITY_DEBUFF" /> 사거리 감소 효과에 면역</sec> 상태가 됩니다.
+        <sec typ="cond"><char uid="BR_Leona" />의 <sec typ="note">공격 지휘</sec>가 활성화된 경우</sec>, <sec typ="buff"><buff typ="ATK_UP" /> 공격력 <val idx="4" r /></sec> / <sec typ="buff"><buff typ="CRITICAL_UP" /> 치명타 <val idx="5" r /></sec> 증가 효과 수치가 두 배로 증폭되고 <sec typ="buff"><buff typ="RANGE_DOWN" /> 사거리가 감소하지 않습니다</sec>.
       EN: |-
-        At round start, modifies nearby allies' firearms to increase <sec typ="buff"><buff typ="ATK_UP" /> ATK <val idx="0" r /></sec> / <sec typ="buff"><buff typ="CRITICAL_UP" /> CRIT <val idx="1" r /></sec>, but decreases <sec typ="buff"><buff typ="RANGE_DOWN" /> Range <val idx="2" /></sec>.
-        The <sec typ="buff"><buff typ="RANGE_DOWN" /> Range Decrease</sec> effect is classified as an <sec typ="note">Other Effects</sec>.
-        <sec>At Skill Level 10, the range increases.</sec>
+        <sec typ="cond">At round start</sec>, modifies the weapons of allies within range, increasing their <sec typ="buff"><buff typ="ATK_UP" /> Attack <val idx="0" r /></sec> / <sec typ="buff"><buff typ="CRITICAL_UP" /> Critical Rate <val idx="1" r /></sec>.
+        In exchange, the targets' <sec typ="buff"><buff typ="RANGE_DOWN" /> Range <val idx="6" /></sec> decreases, but they gain <sec typ="buff"><buff typ="IMMUNITY_DEBUFF" /> Immunity to Range Down</sec>.
+        <sec typ="cond">If <char uid="BR_Leona" />'s <sec typ="note">Attack Command</sec> is active</sec>, the <sec typ="buff"><buff typ="ATK_UP" /> Attack <val idx="4" r /></sec> / <sec typ="buff"><buff typ="CRITICAL_UP" /> Critical Rate <val idx="5" r /></sec> increase is doubled and <sec typ="buff"><buff typ="RANGE_DOWN" /> Range no longer decreases</sec>.
       JP: |-
-        ラウンド開始時、周辺の味方の火器を改造して<sec typ="buff"><buff typ="ATK_UP" />攻撃力 <val idx="0" r /></sec> / <sec typ="buff"><buff typ="CRITICAL_UP" />クリティカル <val idx="1" r /></sec>を増加させますが、<sec typ="buff"><buff typ="RANGE_DOWN" />射程 <val idx="2" /></sec>を減少させます。
-        <sec typ="buff"><buff typ="RANGE_DOWN" />射程減少</sec>効果は<sec typ="note">その他効果</sec>に分類されます。
-        <sec>スキルレベル10で範囲が増加します。</sec>
+        <sec typ="cond">ラウンド開始時</sec>、範囲内の味方の武器を改造し、<sec typ="buff"><buff typ="ATK_UP" /> 攻撃力 <val idx="0" r /></sec> / <sec typ="buff"><buff typ="CRITICAL_UP" /> クリティカル率 <val idx="1" r /></sec>を増加させます。
+        さらに対象は<sec typ="buff"><buff typ="RANGE_DOWN" /> 射程 <val idx="6" /></sec>が減少する代わりに、<sec typ="buff"><buff typ="IMMUNITY_DEBUFF" /> 射程減少効果無効</sec>状態になります。
+        <sec typ="cond"><char uid="BR_Leona" />の<sec typ="note">攻撃指揮</sec>が有効な場合</sec>、<sec typ="buff"><buff typ="ATK_UP" /> 攻撃力 <val idx="4" r /></sec> / <sec typ="buff"><buff typ="CRITICAL_UP" /> クリティカル率 <val idx="5" r /></sec>増加の効果量が2倍に増幅され、<sec typ="buff"><buff typ="RANGE_DOWN" /> 射程が減少しなくなります</sec>。
       TC: |-
-        回合開始時，改造周圍友軍的火器，使<sec typ="buff"><buff typ="ATK_UP" />攻擊力 <val idx="0" r /></sec> / <sec typ="buff"><buff typ="CRITICAL_UP" />暴擊 <val idx="1" r /></sec>增加，但使<sec typ="buff"><buff typ="RANGE_DOWN" />射程 <val idx="2" /></sec>降低。
-        <sec typ="buff"><buff typ="RANGE_DOWN" />射程降低</sec>效果分類為<sec typ="note">其他效果</sec>。
-        <sec>技能等級10時，範圍增加。</sec>
+        <sec typ="cond">回合開始時</sec>，改裝範圍內友軍的武器，使其<sec typ="buff"><buff typ="ATK_UP" /> 攻擊力 <val idx="0" r /></sec> / <sec typ="buff"><buff typ="CRITICAL_UP" /> 暴擊 <val idx="1" r /></sec>增加。
+        此外，目標的<sec typ="buff"><buff typ="RANGE_DOWN" /> 射程 <val idx="6" /></sec>會減少，但會進入<sec typ="buff"><buff typ="IMMUNITY_DEBUFF" /> 免疫射程減少效果</sec>狀態。
+        <sec typ="cond"><char uid="BR_Leona" />的<sec typ="note">攻擊指揮</sec>啟用時</sec>，<sec typ="buff"><buff typ="ATK_UP" /> 攻擊力 <val idx="4" r /></sec> / <sec typ="buff"><buff typ="CRITICAL_UP" /> 暴擊 <val idx="5" r /></sec>增加效果的數值增幅為兩倍，且<sec typ="buff"><buff typ="RANGE_DOWN" /> 射程不會減少</sec>。
+  "4":
+    key: "4"
+    icon: P.TeamAtkDeBuff
+    target: enemy
+    delayed: false
+    target_ground: true
+    leastGrade: 4
+    buffs:
+      index:
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+      data:
+        - rate: 0
+          type: 0
+          range: 0
+          ap: 0
+          grid: F>1,1,1,1,1,1,1,1,1
+          summon: null
+          use: null
+          enabled: true
+          dismiss_guard: false
+          acc_bonus: 0
+          buff_rate: 100
+          buffs:
+            - key: Effect_BR_Gremlin_N_4
+              on: round
+              if:
+                - false
+                - false
+              body:
+                - 0
+                - 1
+              class:
+                - 0
+                - 1
+                - 2
+              role:
+                - 1
+              target: 4
+              buffs:
+                - icon: BuffIcon_ACCURACY_DOWN
+                  desc:
+                    desc: Effect_BR_Gremlin_N_4_1
+                    type: 1
+                    value: "-0.200000"
+                    level: "-0.020000"
+                  attr: 1
+                  erase:
+                    rounds: 1
+                  value:
+                    isBuff: true
+                    type: 7
+                    accuracy:
+                      base: -20%
+                      per: -2%
+                  overlap: 4
+                - icon: BuffIcon_CRITICAL_DOWN
+                  desc:
+                    desc: Effect_BR_Gremlin_N_4_2
+                    type: 1
+                    value: "-0.200000"
+                    level: "-0.020000"
+                  attr: 1
+                  erase:
+                    rounds: 1
+                  value:
+                    isBuff: true
+                    type: 9
+                    critical:
+                      base: -20%
+                      per: -2%
+                  overlap: 4
+                - icon: BuffIcon_SKILL_DOWN
+                  desc:
+                    desc: Effect_BR_Gremlin_N_4_3
+                    type: 1
+                    value: "-0.200000"
+                    level: "-0.020000"
+                  attr: 1
+                  erase:
+                    rounds: 1
+                  value:
+                    isBuff: true
+                    type: 106
+                    skill_ratio:
+                      base: -20%
+                      per: -2%
+                  overlap: 4
+                - icon: BuffIcon_AP_UP
+                  desc:
+                    desc: Effect_BR_Gremlin_N_4_4
+                    type: 0
+                    value: "0.200000"
+                    level: "0.020000"
+                  attr: 1
+                  erase:
+                    rounds: 0
+                  value:
+                    isBuff: true
+                    chance: 0%
+                    type: 20
+                    ap:
+                      base: 0.2
+                      per: 0.02
+                  overlap: 4
+              maxStack: 0
+              overlapGroup: -1
+            - key: Effect_BR_Gremlin_N_41
+              on: round
+              if:
+                - in_squad_buff:
+                    - Effect_BR_Leona_CH_4
+                    - Effect_BUFF_QMObserver_N_1
+                  count:
+                    - 0
+                - false
+              body:
+                - 0
+                - 1
+              class:
+                - 0
+                - 1
+                - 2
+              role:
+                - 0
+                - 2
+              target: 4
+              buffs:
+                - icon: BuffIcon_ACCURACY_DOWN
+                  desc:
+                    desc: Effect_BR_Gremlin_N_41_1
+                    type: 1
+                    value: "-0.200000"
+                    level: "-0.020000"
+                  attr: 1
+                  erase:
+                    rounds: 1
+                  value:
+                    isBuff: true
+                    type: 7
+                    accuracy:
+                      base: -20%
+                      per: -2%
+                  overlap: 4
+                - icon: BuffIcon_CRITICAL_DOWN
+                  desc:
+                    desc: Effect_BR_Gremlin_N_41_2
+                    type: 1
+                    value: "-0.200000"
+                    level: "-0.020000"
+                  attr: 1
+                  erase:
+                    rounds: 1
+                  value:
+                    isBuff: true
+                    type: 9
+                    critical:
+                      base: -20%
+                      per: -2%
+                  overlap: 4
+                - icon: BuffIcon_SKILL_DOWN
+                  desc:
+                    desc: Effect_BR_Gremlin_N_41_3
+                    type: 1
+                    value: "-0.200000"
+                    level: "-0.020000"
+                  attr: 1
+                  erase:
+                    rounds: 1
+                  value:
+                    isBuff: true
+                    type: 106
+                    skill_ratio:
+                      base: -20%
+                      per: -2%
+                  overlap: 4
+              maxStack: 0
+              overlapGroup: -1
+            - key: Effect_BR_Gremlin_N_42
+              on:
+                beaten: ally_active
+              if:
+                - false
+                - false
+              body:
+                - 0
+                - 1
+              class:
+                - 0
+                - 1
+                - 2
+              role:
+                - 0
+                - 1
+                - 2
+              target: 0
+              buffs:
+                - icon: BuffIcon_AP_UP
+                  desc:
+                    desc: Effect_BR_Gremlin_N_42_1
+                    type: 0
+                    value: "0.200000"
+                    level: "0.020000"
+                  attr: 0
+                  erase:
+                    rounds: 0
+                  value:
+                    isBuff: true
+                    type: 20
+                    ap:
+                      base: 0.2
+                      per: 0.02
+                  overlap: 4
+              maxStack: 0
+              overlapGroup: -1
+    values:
+      index:
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+      data:
+        - - icon: BuffIcon_ACCURACY_DOWN
+            desc:
+              desc: Effect_BR_Gremlin_N_4_1
+              type: 1
+              value: "-0.200000"
+              level: "-0.020000"
+            base: -0.2
+            per: -0.02
+            chance: 1
+          - icon: BuffIcon_CRITICAL_DOWN
+            desc:
+              desc: Effect_BR_Gremlin_N_4_2
+              type: 1
+              value: "-0.200000"
+              level: "-0.020000"
+            base: -0.2
+            per: -0.02
+            chance: 1
+          - icon: BuffIcon_SKILL_DOWN
+            desc:
+              desc: Effect_BR_Gremlin_N_4_3
+              type: 1
+              value: "-0.200000"
+              level: "-0.020000"
+            base: -0.2
+            per: -0.02
+            chance: 1
+          - icon: BuffIcon_AP_UP
+            desc:
+              desc: Effect_BR_Gremlin_N_4_4
+              type: 0
+              value: "0.200000"
+              level: "0.020000"
+            base: 0.2
+            per: 0.02
+            chance: 0
+          - icon: BuffIcon_ACCURACY_DOWN
+            desc:
+              desc: Effect_BR_Gremlin_N_41_1
+              type: 1
+              value: "-0.200000"
+              level: "-0.020000"
+            base: -0.2
+            per: -0.02
+            chance: 1
+          - icon: BuffIcon_CRITICAL_DOWN
+            desc:
+              desc: Effect_BR_Gremlin_N_41_2
+              type: 1
+              value: "-0.200000"
+              level: "-0.020000"
+            base: -0.2
+            per: -0.02
+            chance: 1
+          - icon: BuffIcon_SKILL_DOWN
+            desc:
+              desc: Effect_BR_Gremlin_N_41_3
+              type: 1
+              value: "-0.200000"
+              level: "-0.020000"
+            base: -0.2
+            per: -0.02
+            chance: 1
+          - icon: BuffIcon_AP_UP
+            desc:
+              desc: Effect_BR_Gremlin_N_42_1
+              type: 0
+              value: "0.200000"
+              level: "0.020000"
+            base: 0.2
+            per: 0.02
+            chance: 1
+    desc:
+      KR: |-
+        <sec typ="cond">라운드 개시 시</sec>, 모든 적 공격기의 <sec typ="buff"><buff typ="ACCURACY_DOWN" /> 적중 <val idx="0" r /></sec> / <sec typ="buff"><buff typ="CRITICAL_DOWN" /> 치명타 <val idx="1" r /></sec> / <sec typ="dmg"><buff typ="SKILL_DOWN" /> 스킬 위력 <val idx="2" r /></sec>가 감소합니다.
+        <sec typ="cond"><char uid="BR_Leona" />의 <sec typ="note">방어 지휘</sec>가 활성화된 경우</sec>, 상기 효과는 <sec typ="buff">역할군 조건을 무시하고 적용</sec>됩니다.
+        <sec typ="cond">아군이 공격 받을 시</sec>, 자신의 <sec typ="buff"><buff typ="AP_UP" /> AP <val idx="7" /></sec>이(가) 증가합니다.
+      EN: |-
+        <sec typ="cond">At round start</sec>, decreases all enemy Attackers' <sec typ="buff"><buff typ="ACCURACY_DOWN" /> Accuracy <val idx="0" r /></sec> / <sec typ="buff"><buff typ="CRITICAL_DOWN" /> Critical Rate <val idx="1" r /></sec> / <sec typ="dmg"><buff typ="SKILL_DOWN" /> Skill Power <val idx="2" r /></sec>.
+        <sec typ="cond">If <char uid="BR_Leona" />'s <sec typ="note">Defense Command</sec> is active</sec>, the above effect <sec typ="buff">applies regardless of role</sec>.
+        <sec typ="cond">When an ally is attacked</sec>, increases own <sec typ="buff"><buff typ="AP_UP" /> AP <val idx="7" /></sec>.
+      JP: |-
+        <sec typ="cond">ラウンド開始時</sec>、すべての敵攻撃機の<sec typ="buff"><buff typ="ACCURACY_DOWN" /> 命中率 <val idx="0" r /></sec> / <sec typ="buff"><buff typ="CRITICAL_DOWN" /> クリティカル率 <val idx="1" r /></sec> / <sec typ="dmg"><buff typ="SKILL_DOWN" /> スキル威力 <val idx="2" r /></sec>を減少させます。
+        <sec typ="cond"><char uid="BR_Leona" />の<sec typ="note">防御指揮</sec>が有効な場合</sec>、上記の効果は<sec typ="buff">役割条件を無視して適用</sec>されます。
+        <sec typ="cond">味方が攻撃を受けた時</sec>、自身の<sec typ="buff"><buff typ="AP_UP" /> AP <val idx="7" /></sec>を増加させます。
+      TC: |-
+        <sec typ="cond">回合開始時</sec>，使所有敵方攻擊機的<sec typ="buff"><buff typ="ACCURACY_DOWN" /> 命中 <val idx="0" r /></sec> / <sec typ="buff"><buff typ="CRITICAL_DOWN" /> 暴擊 <val idx="1" r /></sec> / <sec typ="dmg"><buff typ="SKILL_DOWN" /> 技能威力 <val idx="2" r /></sec>減少。
+        <sec typ="cond"><char uid="BR_Leona" />的<sec typ="note">防禦指揮</sec>啟用時</sec>，上述效果<sec typ="buff">無視角色類型條件套用</sec>。
+        <sec typ="cond">友軍受到攻擊時</sec>，使自身的<sec typ="buff"><buff typ="AP_UP" /> AP <val idx="7" /></sec>增加。
+  "5":
+    key: "5"
+    icon: P.TeamSpdBuff
+    target: team
+    delayed: false
+    target_ground: true
+    leastGrade: 5
+    buffs:
+      index:
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+      data:
+        - rate: 0
+          type: 0
+          range: 0
+          ap: 0
+          grid: F>1,1,1,1,1,1,1,1,1
+          summon: null
+          use: null
+          enabled: true
+          dismiss_guard: false
+          acc_bonus: 0
+          buff_rate: 100
+          buffs:
+            - key: Effect_BR_Gremlin_N_5
+              on: round
+              if:
+                - false
+                - false
+              body:
+                - 0
+                - 1
+              class:
+                - 0
+                - 1
+                - 2
+              role:
+                - 0
+                - 1
+                - 2
+              target: 2
+              buffs:
+                - icon: BuffIcon_DEF_PIERCE_UP
+                  desc:
+                    desc: Effect_BR_Gremlin_N_5_1
+                    type: 1
+                    value: "0.100000"
+                    level: "0.025000"
+                  attr: 0
+                  erase:
+                    rounds: 1
+                  value:
+                    isBuff: true
+                    type: 58
+                    penetration:
+                      base: 10%
+                      per: 2.5%
+                  overlap: 4
+                - icon: BuffIcon_AP_UP
+                  desc:
+                    desc: Effect_BR_Gremlin_N_5_2
+                    type: 0
+                    value: "2"
+                    level: "0.100000"
+                  attr: 0
+                  erase:
+                    rounds: 0
+                  value:
+                    isBuff: true
+                    chance: 0%
+                    type: 20
+                    ap:
+                      base: 2
+                      per: 0.1
+                  overlap: 4
+                - icon: BuffIcon_BARRIER_PIERCE
+                  desc:
+                    desc: Effect_BR_Gremlin_N_5_3
+                    type: 1
+                    value: "0"
+                    level: "0"
+                  attr: 0
+                  erase:
+                    rounds: 1
+                  value:
+                    isBuff: true
+                    chance: 0%
+                    type: 94
+                    penetration_force: true
+                  overlap: 4
+              maxStack: 0
+              overlapGroup: -1
+            - key: Effect_BR_Gremlin_N_51
+              on: round
+              if:
+                - on:
+                    target: target
+                    func: OR
+                    select:
+                      - "29"
+                    attr: 6
+                - false
+              body:
+                - 0
+                - 1
+              class:
+                - 0
+                - 1
+                - 2
+              role:
+                - 0
+                - 1
+                - 2
+              target: 2
+              buffs:
+                - icon: BuffIcon_DEF_PIERCE_UP
+                  desc:
+                    desc: Effect_BR_Gremlin_N_51_1
+                    type: 1
+                    value: "0.100000"
+                    level: "0.025000"
+                  attr: 0
+                  erase:
+                    rounds: 1
+                  value:
+                    isBuff: true
+                    type: 58
+                    penetration:
+                      base: 10%
+                      per: 2.5%
+                  overlap: 4
+              maxStack: 0
+              overlapGroup: -1
+            - key: Effect_BR_Gremlin_N_53
+              on: round
+              if:
+                - on:
+                    target: target
+                    func: OR
+                    select:
+                      - Effect_BR_Gremlin_N_3
+                      - Effect_BR_Gremlin_N_31
+                      - Effect_BR_Gremlin_N_32
+                      - Effect_BR_Gremlin_N_33
+                    attr: 6
+                - false
+              body:
+                - 0
+                - 1
+              class:
+                - 0
+                - 1
+                - 2
+              role:
+                - 1
+              target: 2
+              buffs:
+                - icon: BuffIcon_BARRIER_PIERCE
+                  desc:
+                    desc: Effect_BR_Gremlin_N_53_1
+                    type: 1
+                    value: "0"
+                    level: "0"
+                  attr: 0
+                  erase:
+                    rounds: 1
+                  value:
+                    isBuff: true
+                    type: 94
+                    penetration_force: true
+                  overlap: 4
+              maxStack: 0
+              overlapGroup: -1
+            - key: Effect_BR_Gremlin_N_54
+              on: round
+              if:
+                - on:
+                    target: target
+                    func: OR
+                    select:
+                      - Effect_BR_Gremlin_N_3
+                      - Effect_BR_Gremlin_N_31
+                      - Effect_BR_Gremlin_N_32
+                      - Effect_BR_Gremlin_N_33
+                    attr: 6
+                - in_battle:
+                    - Char_BR_Leona_N
+              body:
+                - 0
+                - 1
+              class:
+                - 0
+                - 1
+                - 2
+              role:
+                - 0
+                - 2
+              target: 2
+              buffs:
+                - icon: BuffIcon_BARRIER_PIERCE
+                  desc:
+                    desc: Effect_BR_Gremlin_N_54_1
+                    type: 1
+                    value: "0"
+                    level: "0"
+                  attr: 0
+                  erase:
+                    rounds: 1
+                  value:
+                    isBuff: true
+                    type: 94
+                    penetration_force: true
+                  overlap: 4
+              maxStack: 0
+              overlapGroup: -1
+    values:
+      index:
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+      data:
+        - - icon: BuffIcon_DEF_PIERCE_UP
+            desc:
+              desc: Effect_BR_Gremlin_N_5_1
+              type: 1
+              value: "0.100000"
+              level: "0.025000"
+            base: 0.1
+            per: 0.025
+            chance: 1
+          - icon: BuffIcon_AP_UP
+            desc:
+              desc: Effect_BR_Gremlin_N_5_2
+              type: 0
+              value: "2"
+              level: "0.100000"
+            base: 2
+            per: 0.1
+            chance: 0
+          - icon: BuffIcon_BARRIER_PIERCE
+            desc:
+              desc: Effect_BR_Gremlin_N_5_3
+              type: 1
+              value: "0"
+              level: "0"
+            base: 0
+            per: 0
+            chance: 0
+          - icon: BuffIcon_DEF_PIERCE_UP
+            desc:
+              desc: Effect_BR_Gremlin_N_51_1
+              type: 1
+              value: "0.100000"
+              level: "0.025000"
+            base: 0.1
+            per: 0.025
+            chance: 1
+          - icon: BuffIcon_BARRIER_PIERCE
+            desc:
+              desc: Effect_BR_Gremlin_N_53_1
+              type: 1
+              value: "0"
+              level: "0"
+            base: 0
+            per: 0
+            chance: 1
+          - icon: BuffIcon_BARRIER_PIERCE
+            desc:
+              desc: Effect_BR_Gremlin_N_54_1
+              type: 1
+              value: "0"
+              level: "0"
+            base: 0
+            per: 0
+            chance: 1
+    desc:
+      KR: |-
+        <sec typ="cond">라운드 개시 시</sec>, 모든 아군의 <sec typ="buff"><buff typ="DEF_PIERCE_UP" /> 방어 관통 <val idx="0" r /></sec>가 증가합니다.
+        <sec typ="cond"><buff typ="COUNTER" /> 반격이 활성화된 경우</sec>, 효과 수치가 두 배로 증폭됩니다.
+        <sec typ="cond"><sec typ="note">AMG-11 조립</sec> 사용 시</sec>, 추가로 대상의 <sec typ="buff"><buff typ="AP_UP" /> AP <val idx="3" slot="2" /></sec>이(가) 증가합니다.
+        <sec>효과 수치는 <sec typ="note">AMG-11 조립</sec> 스킬 레벨에 비례합니다.</sec>
+        <sec typ="cond">라운드 개시 시</sec>, <sec typ="cond"><sec typ="note">무기 현장 개조</sec> 효과가 적용된 공격기</sec>에게 <sec typ="buff"><buff typ="BARRIER_PIERCE" /> 방어막 / 피해 감소 무시</sec> 효과를 부여합니다.
+        상기 효과는 <sec typ="cond"><char uid="BR_Leona" />가 있을 경우</sec>, <sec typ="buff">역할군 조건을 무시</sec>할 수 있습니다.
+      EN: |-
+        <sec typ="cond">At round start</sec>, increases all allies' <sec typ="buff"><buff typ="DEF_PIERCE_UP" /> Defense Penetration <val idx="0" r /></sec>.
+        <sec typ="cond">If <buff typ="COUNTER" /> Counterattack is active</sec>, the effect value is doubled.
+        <sec typ="cond">When using <sec typ="note">Assemble AMG-11</sec></sec>, additionally increases the target's <sec typ="buff"><buff typ="AP_UP" /> AP <val idx="3" slot="2" /></sec>.
+        <sec>The effect value scales with the skill level of <sec typ="note">Assemble AMG-11</sec>.</sec>
+        <sec typ="cond">At round start</sec>, grants <sec typ="buff"><buff typ="BARRIER_PIERCE" /> Ignore Barrier / Damage Reduction</sec> to <sec typ="cond">Attackers affected by <sec typ="note">Field Weapon Modification</sec></sec>.
+        <sec typ="cond">If <char uid="BR_Leona" /> is present</sec>, the above effect can <sec typ="buff">ignore the role condition</sec>.
+      JP: |-
+        <sec typ="cond">ラウンド開始時</sec>、すべての味方の<sec typ="buff"><buff typ="DEF_PIERCE_UP" /> 防御貫通 <val idx="0" r /></sec>を増加させます。
+        <sec typ="cond"><buff typ="COUNTER" /> 反撃が有効な場合</sec>、効果量が2倍に増幅されます。
+        <sec typ="cond"><sec typ="note">AMG-11セットアップ</sec>使用時</sec>、さらに対象の<sec typ="buff"><buff typ="AP_UP" /> AP <val idx="3" slot="2" /></sec>を増加させます。
+        <sec>効果量は<sec typ="note">AMG-11セットアップ</sec>のスキルレベルに比例します。</sec>
+        <sec typ="cond">ラウンド開始時</sec>、<sec typ="cond"><sec typ="note">武器現地改造</sec>の効果を受けている攻撃機</sec>に<sec typ="buff"><buff typ="BARRIER_PIERCE" /> バリア / ダメージ減少無効</sec>効果を付与します。
+        上記の効果は<sec typ="cond"><char uid="BR_Leona" />がいる場合</sec>、<sec typ="buff">役割条件を無視</sec>できます。
+      TC: |-
+        <sec typ="cond">回合開始時</sec>，使所有友軍的<sec typ="buff"><buff typ="DEF_PIERCE_UP" /> 防禦穿透 <val idx="0" r /></sec>增加。
+        <sec typ="cond"><buff typ="COUNTER" /> 反擊啟用時</sec>，效果數值增幅為兩倍。
+        <sec typ="cond">使用<sec typ="note">裝配AMG-11</sec>時</sec>，額外使目標的<sec typ="buff"><buff typ="AP_UP" /> AP <val idx="3" slot="2" /></sec>增加。
+        <sec>效果數值與<sec typ="note">裝配AMG-11</sec>的技能等級成正比。</sec>
+        <sec typ="cond">回合開始時</sec>，對<sec typ="cond">套用<sec typ="note">武器現場改裝</sec>效果的攻擊機</sec>賦予<sec typ="buff"><buff typ="BARRIER_PIERCE" /> 無視護罩 / 減傷</sec>效果。
+        <sec typ="cond">有<char uid="BR_Leona" />時</sec>，上述效果可<sec typ="buff">無視角色類型條件</sec>。
 dialogue:
   KR:
     "1":

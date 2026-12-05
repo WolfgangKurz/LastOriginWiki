@@ -9,7 +9,7 @@ import { Unit } from "@/types/DB/Unit";
 
 import { useTitle, useUpdate } from "@/libs/hooks";
 import { RarityDisplay } from "@/libs/Const.1";
-import { FormatNumber, isActive } from "@/libs/Functions";
+import { FormatNumber, isActive, isStoryType } from "@/libs/Functions";
 import { SetMeta } from "@/libs/Site";
 
 import { assertDBData, GetJson, StaticDB, useDBData } from "@/libs/Loader";
@@ -379,7 +379,7 @@ const EXPCalc: FunctionalComponent = () => {
 					? (x.world === "Story"
 						? Object.values(MapDB[x.map]).map(y => y.list).flat()
 						: MapDB[x.world][x.map].list
-					).filter(r => r.type !== STAGE_SUB_TYPE.STORY)
+					).filter(r => !isStoryType(r.type))
 					: [];
 
 				const indexedBonuses = x.bonus.map<IndexedBonus>((x, i) => ({ data: x, index: i }));

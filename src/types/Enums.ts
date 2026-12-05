@@ -800,10 +800,13 @@ export enum STAGE_SUB_TYPE {
 	/** lo-tactical */
 	NONE = -1,
 
-	MAIN = 0,
-	SUB = 1,
+	NORMAL = 0,
+	SIDE = 1,
 	EX = 2,
-	STORY = 3,
+
+	STORYONLY = 3,
+	SIDE_STORYONLY = 4,
+	EX_STORYONLY = 5,
 }
 
 
