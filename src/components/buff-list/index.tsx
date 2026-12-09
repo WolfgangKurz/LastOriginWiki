@@ -1046,12 +1046,54 @@ const BuffRendererCoreBase: FunctionalComponent<BuffRendererCoreProps> = (props)
 				return <Locale k="BUFFTRIGGER_IN_SQUAD" p={ [
 					<>{ src.gap(<Locale k="BUFFTRIGGER_OR" />) }</>,
 				] } />;
+			} else if ("in_squad_buff" in trigger) {
+				if (typeof trigger.in_squad_buff === "string") {
+					if (!!trigger.count) {
+						return <Locale k="BUFFTRIGGER_IN_SQUAD_BUFF" p={ [
+							singleBuff(convertBuff(trigger.in_squad_buff)),
+							trigger.count[0]
+						] } />;
+					}
+					return <Locale k="BUFFTRIGGER_IN_SQUAD_BUFF_EXIST" p={ [singleBuff(convertBuff(trigger.in_squad_buff))] } />;
+				}
+
+				const src = computeBuff(trigger.in_squad_buff.map(convertBuff));
+				if (!!trigger.count) {
+					return <Locale k="BUFFTRIGGER_IN_SQUAD_BUFF" p={ [
+						<>{ src.gap(<Locale k="BUFFTRIGGER_OR" />) }</>,
+						trigger.count[0]
+					] } />;
+				}
+				return <Locale k="BUFFTRIGGER_IN_SQUAD_BUFF_EXIST" p={ [
+					<>{ src.gap(<Locale k="BUFFTRIGGER_OR" />) }</>,
+				] } />;
 			} else if ("in_enemy" in trigger) {
 				if (typeof trigger.in_enemy === "string")
 					return <Locale k="BUFFTRIGGER_IN_ENEMY" p={ [singleBuff(convertBuff(trigger.in_enemy))] } />;
 
 				const src = computeBuff(trigger.in_enemy.map(convertBuff));
 				return <Locale k="BUFFTRIGGER_IN_ENEMY" p={ [
+					<>{ src.gap(<Locale k="BUFFTRIGGER_OR" />) }</>,
+				] } />;
+			} else if ("in_enemy_buff" in trigger) {
+				if (typeof trigger.in_enemy_buff === "string") {
+					if (!!trigger.count) {
+						return <Locale k="BUFFTRIGGER_IN_ENEMY_BUFF" p={ [
+							singleBuff(convertBuff(trigger.in_enemy_buff)),
+							trigger.count[0]
+						] } />;
+					}
+					return <Locale k="BUFFTRIGGER_IN_ENEMY_BUFF_EXIST" p={ [singleBuff(convertBuff(trigger.in_enemy_buff))] } />;
+				}
+
+				const src = computeBuff(trigger.in_enemy_buff.map(convertBuff));
+				if (!!trigger.count) {
+					return <Locale k="BUFFTRIGGER_IN_ENEMY_BUFF" p={ [
+						<>{ src.gap(<Locale k="BUFFTRIGGER_OR" />) }</>,
+						trigger.count[0]
+					] } />;
+				}
+				return <Locale k="BUFFTRIGGER_IN_ENEMY_BUFF_EXIST" p={ [
 					<>{ src.gap(<Locale k="BUFFTRIGGER_OR" />) }</>,
 				] } />;
 			} else if ("pos" in trigger) {
@@ -1349,7 +1391,10 @@ const BuffRendererCoreBase: FunctionalComponent<BuffRendererCoreProps> = (props)
 				}
 			}
 
-			return <>???</>;
+			if (IsDev)
+				return <>{ JSON.stringify(trigger) }</>;
+			else
+				return <>???</>;
 		}
 		return undefined;
 	}

@@ -4,6 +4,11 @@ import ChangelogItem from "../../components/changelog-item";
 import { BY } from "../../components/badges";
 
 const Changelog: FunctionalComponent = () => <>
+	<ChangelogItem title="Build 13250" date="2026-12-10"
+		bugfix={ <>
+			<li>아군 또는 적군에 특정 버프가 존재할 때 발동하는 효과의 발동 조건이 표시되지 않던 점을 수정했습니다.</li>
+		</> }
+	/>
 	<ChangelogItem title="Build 13248" date="2026-12-06"
 		new={ <>
 			<li><BY>세계 정보</BY>에 메인스토리 1지역의 사이드 스테이지가 추가되었습니다.</li>
