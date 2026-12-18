@@ -336,14 +336,16 @@ class Actor {
 		if (override) {
 			if (info.scaleX !== 0) this.scaleX = info.scaleX;
 			if (info.scaleY !== 0) this.scaleY = info.scaleY;
-			if (info.flip !== null) {
-				const base = this.position === ActorPosition.RIGHT || this.position === ActorPosition.RIGHTCENTER;
-				this.mirrored = info.flip ? !base : base;
-			}
 		} else {
 			if (info.scaleX !== 0) this.scaleX *= info.scaleX;
 			if (info.scaleY !== 0) this.scaleY *= info.scaleY;
-			if (info.flip === true) this.mirrored = !this.mirrored;
+		}
+
+		// flip is absolute from default facing of position (RIGHT side is mirrored by default),
+		// not toggling current state (original toggles in non-override mode, but scripts repeat flip every row)
+		if (info.flip !== null) {
+			const base = this.position === ActorPosition.RIGHT || this.position === ActorPosition.RIGHTCENTER;
+			this.mirrored = info.flip ? !base : base;
 		}
 		this.sync();
 	}

@@ -7,7 +7,6 @@ import * as LAYERS from "@pixi/layers";
 
 import { APPEAR_EFFECT, DIALOG_SPEAKER, OFF_EFFECT, SCREEN_EFFECT } from "@/types/Enums";
 import { DialogSelection, StoryData } from "@/types/Story/Story";
-import { StoryModelMeta } from "@/types/Story/Model";
 import { LocaleTypes } from "@/types/Locale";
 
 import { useLocale } from "@/libs/Locale";
@@ -18,11 +17,13 @@ import BGMAlbums from "@/libs/BGM";
 
 import Locale from "@/components/locale";
 
-import { Nn } from "./common";
+import { FontPreload, FontPreloadItem } from "@/libs/Font";
+
+import { Nn, ParseFormattedText } from "./common";
 import ShakeScreen from "./Effects/ScreenShake";
 import { AddEffectRun, ApplyAddEffectInstant, IsAddEffectAfterDialogue, RunAddEffect } from "./Effects/AddEffects";
 
-import FadeText from "@/components/pixi/FadeText";
+import FadeText, { FALLBACK_CHAR } from "@/components/pixi/FadeText";
 import FadeSprite from "@/components/pixi/FadeSprite";
 import Pixi2DModel from "@/components/pixi/Pixi2DModel";
 import PixiSpineModel from "@/components/pixi/PixiSpineModel";
@@ -37,7 +38,7 @@ import { IsDialogAssetOverride } from "./Objects/Actor/DialogAssetOverride";
 
 import style from "./style.module.scss";
 
-type CharSpriteType = FadeSprite | Pixi2DModel | PixiSpineModel | PixiGammaModel | MixedModel;
+type CharSpriteType = Pixi2DModel | PixiSpineModel | PixiGammaModel | MixedModel;
 
 /** Pixels per Unity unit of `Pixi2DModel` (100px, x3.5 root scale) */
 const PIXI2DMODEL_UNIT = 350;
@@ -219,68 +220,26 @@ const Player: FunctionalComponent<PlayerProps> = (props) => {
 		if (!img) return null;
 
 		const modelType = _get(modelList, img.toLowerCase()) ?? CharModelType.None;
-		const mirrored = position === ActorPosition.RIGHT || position === ActorPosition.RIGHTCENTER;
 
-		/** offset from actor destination (`p[0]`), canvas y (`p[1]`), scale (`s`) */
-		const build = (tex: PIXI.Texture | undefined, meta: StoryModelMeta[] | undefined, imgVar: string): [CharSpriteType, Tuple<number, 2>, Tuple<number, 2>] => {
-			const p: Tuple<number, 2> = [0, 720];
-			const s: Tuple<number, 2> = [1, 1];
-
-			let char: CharSpriteType;
-			if (modelType === CharModelType.U2DModel) {
-				char = new Pixi2DModel("O/" + img); // always uncensored
-				char.setDialogDeactive(true);
-				char.setFace(imgVar);
-				p[1] = 360;
-			} else if (modelType === CharModelType.Spine) {
-				char = new MixedModel(img, `O/${img}`, 0);
-				char.setFace(imgVar);
-				char.setDialogDeactive(true);
-				p[1] = 360;
-			} else if (modelType === CharModelType.Gamma) {
-				char = new PixiGammaModel(img, false);
-				char.setFace(imgVar);
-				char.setDialogDeactive(true);
-				p[1] = 360;
-			} else {
-				tex = tex!;
-				char = new FadeSprite(tex);
-				char.pivot.set(tex.width / 2, tex.height / 4 * 3);
-
-				if (meta) {
-					meta.forEach(e => {
-						p[0] += e.pos[0] * 100;
-						p[1] += e.pos[1] * 100;
-						s[0] *= e.scale[0];
-						s[1] *= e.scale[1];
-					});
-				} else {
-					const ratio = Math.min(1, 720 / tex.height);
-					p[1] -= 40;
-					s[0] = s[1] = ratio;
-				}
-			}
-			return [char, p, s];
-		};
-
-		const [tex, meta] = await (modelType !== CharModelType.None
-			? Promise.resolve([undefined, undefined] as const)
-			: Promise.all([
-				PIXI.Texture.fromURL(`${AssetsRoot}/story/model/${img}.webp`),
-				fetch(`${AssetsRoot}/story/model/${img}.json`)
-					.then(meta => meta.json())
-					.then(meta => meta as StoryModelMeta[])
-					.catch(() => undefined),
-			]));
+		let char: CharSpriteType;
+		if (modelType === CharModelType.U2DModel) {
+			char = new Pixi2DModel("O/" + img); // always uncensored
+			char.setDialogDeactive(true);
+			char.setFace(imageVar);
+		} else if (modelType === CharModelType.Spine) {
+			char = new MixedModel(img, `O/${img}`, 0);
+			char.setFace(imageVar);
+			char.setDialogDeactive(true);
+		} else if (modelType === CharModelType.Gamma) {
+			char = new PixiGammaModel(img, false);
+			char.setFace(imageVar);
+			char.setDialogDeactive(true);
+		} else // not a model, nothing to draw
+			return null;
 
 		const object = new PIXI.Container();
 		object.name = "Char" + ["L", "R", "C", "LC", "RC"][position];
 		object.scale.set(MODEL_SCALE); // around actor origin
-
-		const [char, p, s] = build(tex, meta, imageVar);
-		// actor holder is mirrored, keep offset same with not-mirrored
-		char.position.set((mirrored ? -1 : 1) * p[0], p[1] - 360);
-		char.scale.set(...s);
 		object.addChild(char);
 
 		let face = imageVar;
@@ -296,9 +255,7 @@ const Player: FunctionalComponent<PlayerProps> = (props) => {
 			getHead: () => ("getFaceGlobalPosition" in char)
 				? char.getFaceGlobalPosition()
 				: null,
-			unit: modelType !== CharModelType.None
-				? PIXI2DMODEL_UNIT * Math.abs(s[0]) * MODEL_SCALE
-				: WORLD_UNIT,
+			unit: PIXI2DMODEL_UNIT * MODEL_SCALE,
 			destroy: () => {
 				if (!object.destroyed) object.destroy({ children: true });
 			},
@@ -919,6 +876,61 @@ const Player: FunctionalComponent<PlayerProps> = (props) => {
 		};
 	}, [screen, addImage, addImageAppear, addImageOff]);
 
+	function getDialogText (row: StoryData): string {
+		return Nn(LText(row.text), loc["STORY_PLAYER_GAMEPLAYER"] || "") || "~";
+	}
+	/** Speaker name of dialogue, empty if no speaker */
+	function getSpeakerName (row: StoryData): string {
+		if (row.speaker === DIALOG_SPEAKER.NONE) return "";
+
+		const speakerTable: Record<Exclude<DIALOG_SPEAKER, DIALOG_SPEAKER.NONE>, "L" | "LC" | "C" | "RC" | "R"> = {
+			[DIALOG_SPEAKER.LEFT]: "L",
+			[DIALOG_SPEAKER.LEFT_CENTER]: "LC",
+			[DIALOG_SPEAKER.CENTER]: "C",
+			[DIALOG_SPEAKER.RIGHT_CENTER]: "RC",
+			[DIALOG_SPEAKER.RIGHT]: "R",
+		};
+		const speaker = row.char[speakerTable[row.speaker]];
+		if (!speaker || !LText(speaker.name).trim()) return "";
+		return LText(speaker.name) || getSpeakerByImage(speaker.image);
+	}
+
+	useEffect(() => { // Font preload, current and next pages in order
+		if (!localeReady) return;
+
+		/** Pages to preload (including current) */
+		const PRELOAD_PAGES = 5;
+
+		// weights should match text objects
+		const items: FontPreloadItem[] = [];
+		let pages = 0;
+		for (let i = props.cursor; i < props.data.length && pages < PRELOAD_PAGES; i++) {
+			const row = props.data[i];
+			if (!row) continue;
+
+			const before = items.length;
+
+			if (isValidLText(row.bg.name)) // BG Name
+				items.push({ text: LText(row.bg.name), weight: 500 });
+			if (isValidLText(row.bg.desc)) // BG Desc
+				items.push({ text: LText(row.bg.desc), weight: 400 });
+
+			if (Object.values(row.text).some(r => r)) { // `DialogObject`
+				const speakerName = getSpeakerName(row);
+				if (speakerName) items.push({ text: speakerName, weight: 600 });
+
+				ParseFormattedText(getDialogText(row))
+					.forEach(run => items.push({ text: run.text, weight: run.bold ? 700 : 500 }));
+			}
+
+			row.sel?.forEach(s => items.push({ text: LText(s.text), weight: 600 })); // `SelectionObject`
+
+			if (items.length > before) pages++;
+		}
+
+		FontPreload(items, FALLBACK_CHAR);
+	}, [props.data, props.cursor, LText, loc, localeReady]);
+
 	const dialogData = readyCursor === props.cursor ? curData : undefined; // dialogue node reached
 	useEffect(() => { // Dialog
 		if (!localeReady) return;
@@ -926,22 +938,12 @@ const Player: FunctionalComponent<PlayerProps> = (props) => {
 			const curData = dialogData;
 			const hasText = Object.values(curData.text).some(r => r);
 			if (hasText) {
-				const speakerTable: Record<Exclude<DIALOG_SPEAKER, DIALOG_SPEAKER.NONE>, "L" | "LC" | "C" | "RC" | "R"> = {
-					[DIALOG_SPEAKER.LEFT]: "L",
-					[DIALOG_SPEAKER.LEFT_CENTER]: "LC",
-					[DIALOG_SPEAKER.CENTER]: "C",
-					[DIALOG_SPEAKER.RIGHT_CENTER]: "RC",
-					[DIALOG_SPEAKER.RIGHT]: "R",
-				};
+				const speakerName = getSpeakerName(curData);
 
-				const speaker = curData.speaker === DIALOG_SPEAKER.NONE
-					? null
-					: curData.char[speakerTable[curData.speaker]]!;
-
-				dialog.setText(Nn(LText(curData.text), loc["STORY_PLAYER_GAMEPLAYER"] || "") || "~");
-				if (speaker && LText(speaker.name).trim()) {
-					dialog.setSpeaker(LText(speaker.name) || getSpeakerByImage(speaker.image), curData.speaker);
-				} else
+				dialog.setText(getDialogText(curData));
+				if (speakerName)
+					dialog.setSpeaker(speakerName, curData.speaker);
+				else
 					dialog.setSpeaker("", DIALOG_SPEAKER.NONE);
 
 				if (!dialog.display)

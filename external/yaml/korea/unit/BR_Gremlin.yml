@@ -1847,11 +1847,7 @@ skills:
             - key: Effect_BR_Gremlin_N_32
               on: round
               if:
-                - in_squad_buff:
-                    - Effect_BR_Leona_N_4
-                    - Effect_BUFF_QMObserver_N_1
-                  count:
-                    - 0
+                - false
                 - false
               body:
                 - 0
@@ -1915,6 +1911,51 @@ skills:
                     isBuff: true
                     type: 101
                     debuff_immune: 55
+                  overlap: 4
+              maxStack: 0
+              overlapGroup: -1
+            - key: Effect_BR_Gremlin_N_34
+              on: round
+              if:
+                - on:
+                    target: squad
+                    func: OR
+                    select:
+                      - Effect_BR_Leona_N_4
+                      - Effect_BUFF_QMObserver_N_1
+                    attr: 6
+                - on:
+                    target: target
+                    func: OR
+                    select:
+                      - Effect_BR_Gremlin_N_32
+                    attr: 6
+              body:
+                - 0
+                - 1
+              class:
+                - 0
+                - 1
+                - 2
+              role:
+                - 0
+                - 1
+                - 2
+              target: 2
+              buffs:
+                - icon: ""
+                  desc:
+                    desc: Effect_BR_Gremlin_N_34_1
+                    type: 0
+                    value: Effect_BR_Gremlin_N_32
+                    level: "0"
+                  attr: 3
+                  erase:
+                    rounds: 0
+                  value:
+                    isBuff: true
+                    type: 97
+                    off: Effect_BR_Gremlin_N_32
                   overlap: 4
               maxStack: 0
               overlapGroup: -1
@@ -2002,6 +2043,14 @@ skills:
               level: "0"
             base: 55
             per: 0
+            chance: 1
+          - icon: ""
+            desc:
+              desc: Effect_BR_Gremlin_N_34_1
+              type: 0
+              value: Effect_BR_Gremlin_N_32
+              level: "0"
+            value: Effect_BR_Gremlin_N_32
             chance: 1
     desc:
       KR: |-
@@ -2138,11 +2187,13 @@ skills:
             - key: Effect_BR_Gremlin_N_41
               on: round
               if:
-                - in_squad_buff:
-                    - Effect_BR_Leona_CH_4
-                    - Effect_BUFF_QMObserver_N_1
-                  count:
-                    - 0
+                - on:
+                    target: squad
+                    func: OR
+                    select:
+                      - Effect_BR_Leona_CH_4
+                      - Effect_BUFF_QMObserver_N_1
+                    attr: 6
                 - false
               body:
                 - 0
@@ -2452,7 +2503,7 @@ skills:
                     target: target
                     func: OR
                     select:
-                      - "29"
+                      - 29
                     attr: 6
                 - false
               body:

@@ -167,7 +167,7 @@ const Store = {
 	Story: {
 		lang: signal<LocaleTypes>(CurrentLocale.peek()),
 		back: signal<boolean>(false),
-		bgStyle: signal<number>(0),
+		bgStyle: signal<number>(1),
 	},
 };
 export default Store;

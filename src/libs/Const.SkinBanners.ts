@@ -65,6 +65,7 @@ export const SkinBanners: string[] = [
     "BR_Banshee_2",
     "BR_BeastHunter_2",
     "BR_Bheur_2",
+    "BR_Brownie_2",
     "BR_Brunhild_1",
     "BR_Bulgasari_2",
     "BR_Cheona_1",
@@ -251,6 +252,8 @@ export const SkinBanners: string[] = [
     "ST_Tiamat_3",
     "ST_Ullr_1",
     "ST_Ullr_2",
+    "TC_Kiwi_1",
+    "TC_Langka_1",
     "TC_Namo_1",
     "TC_SaniYang_1"
 ];

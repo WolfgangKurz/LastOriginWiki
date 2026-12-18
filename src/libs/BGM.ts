@@ -992,6 +992,16 @@ const BGMAlbums: BGMAlbum[] = [
 			},
 			{
 				type: "audio",
+				id: "track6h",
+				title: "Kisney World",
+				duration: 103,
+				filename: "Saniyang/SV06_Kisney World_highlight.mp3",
+				lyrics: [
+					{ time: 0, text: "Kisney World (highlight)" },
+				],
+			},
+			{
+				type: "audio",
 				id: "track7",
 				title: "Fluffy Ones",
 				duration: 54,
@@ -1138,6 +1148,16 @@ const BGMAlbums: BGMAlbum[] = [
 				filename: "Saniyang/SV21_Welcome to Furry World (Title).mp3",
 				lyrics: [
 					{ time: 0, text: "Welcome to Furry World (Title)" },
+				],
+			},
+			{
+				type: "audio",
+				id: "track21h",
+				title: "Welcome to Furry World (Title highlight)",
+				duration: 78,
+				filename: "Saniyang/SV21_Welcome to Furry World (Title_highlight).mp3",
+				lyrics: [
+					{ time: 0, text: "Welcome to Furry World (Title highlight)" },
 				],
 			},
 			{

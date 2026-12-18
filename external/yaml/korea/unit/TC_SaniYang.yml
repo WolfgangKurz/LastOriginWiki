@@ -13261,9 +13261,11 @@ skills:
                 - in_battle:
                     - Char_TC_SaniYang_N
                     - Char_TC_Namo_N
+                    - Char_TC_Kiwi_N
+                    - Char_TC_Langka_N
                   more:
                     - 1
-                    - 2
+                    - 4
                 - false
               body:
                 - 0
@@ -13304,9 +13306,11 @@ skills:
                 - in_battle:
                     - Char_TC_SaniYang_N
                     - Char_TC_Namo_N
+                    - Char_TC_Kiwi_N
+                    - Char_TC_Langka_N
                   more:
                     - 2
-                    - 2
+                    - 4
                 - false
               body:
                 - 0
@@ -13330,6 +13334,96 @@ skills:
                   attr: 3
                   erase:
                     rounds: 2
+                  value:
+                    isBuff: true
+                    type: 90
+                    resist:
+                      type: debuff_rateup
+                      value:
+                        base: 20%
+                        per: 2%
+                  overlap: 4
+              maxStack: 0
+              overlapGroup: -1
+            - key: Effect_TC_SaniYang_N_33
+              on: wave
+              if:
+                - in_battle:
+                    - Char_TC_SaniYang_N
+                    - Char_TC_Namo_N
+                    - Char_TC_Kiwi_N
+                    - Char_TC_Langka_N
+                  more:
+                    - 3
+                    - 4
+                - false
+              body:
+                - 0
+                - 1
+              class:
+                - 0
+                - 1
+                - 2
+              role:
+                - 0
+                - 1
+                - 2
+              target: 4
+              buffs:
+                - icon: BuffIcon_DEBUFF_RATEUP
+                  desc:
+                    desc: Effect_TC_SaniYang_N_33_1
+                    type: 1
+                    value: "0.200000"
+                    level: "0.020000"
+                  attr: 3
+                  erase:
+                    rounds: 3
+                  value:
+                    isBuff: true
+                    type: 90
+                    resist:
+                      type: debuff_rateup
+                      value:
+                        base: 20%
+                        per: 2%
+                  overlap: 4
+              maxStack: 0
+              overlapGroup: -1
+            - key: Effect_TC_SaniYang_N_34
+              on: wave
+              if:
+                - in_battle:
+                    - Char_TC_SaniYang_N
+                    - Char_TC_Namo_N
+                    - Char_TC_Kiwi_N
+                    - Char_TC_Langka_N
+                  more:
+                    - 4
+                    - 4
+                - false
+              body:
+                - 0
+                - 1
+              class:
+                - 0
+                - 1
+                - 2
+              role:
+                - 0
+                - 1
+                - 2
+              target: 4
+              buffs:
+                - icon: BuffIcon_DEBUFF_RATEUP
+                  desc:
+                    desc: Effect_TC_SaniYang_N_34_1
+                    type: 1
+                    value: "0.200000"
+                    level: "0.020000"
+                  attr: 3
+                  erase:
+                    rounds: 4
                   value:
                     isBuff: true
                     type: 90
@@ -13496,6 +13590,24 @@ skills:
           - icon: BuffIcon_DEBUFF_RATEUP
             desc:
               desc: Effect_TC_SaniYang_N_32_1
+              type: 1
+              value: "0.200000"
+              level: "0.020000"
+            base: 0.2
+            per: 0.02
+            chance: 1
+          - icon: BuffIcon_DEBUFF_RATEUP
+            desc:
+              desc: Effect_TC_SaniYang_N_33_1
+              type: 1
+              value: "0.200000"
+              level: "0.020000"
+            base: 0.2
+            per: 0.02
+            chance: 1
+          - icon: BuffIcon_DEBUFF_RATEUP
+            desc:
+              desc: Effect_TC_SaniYang_N_34_1
               type: 1
               value: "0.200000"
               level: "0.020000"
@@ -13990,6 +14102,8 @@ skills:
                 - target:
                     - Char_TC_SaniYang_N
                     - Char_TC_Namo_N
+                    - Char_TC_Kiwi_N
+                    - Char_TC_Langka_N
                 - false
               body:
                 - 0

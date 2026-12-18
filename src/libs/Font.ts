@@ -161,6 +161,52 @@ export function FontGet (family: string, weight: number, char: string): Font | n
 		.then(font => font && charAvailable(family, font, char) ? font : null);
 }
 
+/** Families to try in order: `family` first, then `FontPriority` */
+export function FontFamilies (family?: string): string[] {
+	return [family, ...FontPriority]
+		.filter((r): r is string => !!r)
+		.reduce<string[]>((p, c) => p.includes(c) ? p : [...p, c], []);
+}
+
+export interface FontPreloadItem {
+	text: string;
+	weight: number;
+	family?: string;
+}
+
+/** Load faces needed to draw `char`, same as drawing: until a family can draw it, else fallback char */
+async function preloadChar (families: string[], weight: number, char: string, fallback: string): Promise<void> {
+	for (const family of families) {
+		if (await FontGet(family, weight, char)) return;
+	}
+	if (char !== fallback)
+		await preloadChar(families, weight, fallback, fallback);
+}
+
+let preloadToken = 0;
+/**
+ * Load faces needed to draw `items` one by one in order.
+ * Calling again cancels previous preload (loading face is not aborted, but next ones are not started).
+ */
+export async function FontPreload (items: FontPreloadItem[], fallback: string = "?"): Promise<void> {
+	const token = ++preloadToken;
+	const done = new Set<string>();
+
+	for (const item of items) {
+		const families = FontFamilies(item.family);
+		for (const c of item.text) {
+			if (/\s/.test(c)) continue;
+
+			const key = `${families.join(",")}\0${item.weight}\0${c}`;
+			if (done.has(key)) continue;
+			done.add(key);
+
+			await preloadChar(families, item.weight, c, fallback);
+			if (token !== preloadToken) return; // cancelled
+		}
+	}
+}
+
 const variantCache = new WeakMap<Font, Map<number, Font>>();
 /** Font instance at `weight` (variable fonts), or font itself (static fonts) */
 export function FontVariant (font: Font, weight: number): Font {

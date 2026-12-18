@@ -79,6 +79,22 @@ const DialogAssetGroups = new Set([
 	"dg_ev42_1stage_sniev1-7op",
 	"dg_ev42_1stage_sniev1-8ed",
 
+	// asset names are `SNIEV1`, but row keys are `SNIEV2`
+	"dg_ev43_1stage_sniev2-1ed",
+	"dg_ev43_1stage_sniev2-1op",
+	"dg_ev43_1stage_sniev2-2ed",
+	"dg_ev43_1stage_sniev2-2op",
+	"dg_ev43_1stage_sniev2-3ed",
+	"dg_ev43_1stage_sniev2-3op",
+	"dg_ev43_1stage_sniev2-4ed",
+	"dg_ev43_1stage_sniev2-4op",
+	"dg_ev43_1stage_sniev2-5ed",
+	"dg_ev43_1stage_sniev2-6ed",
+	"dg_ev43_1stage_sniev2-6op",
+	"dg_ev43_1stage_sniev2-7ed",
+	"dg_ev43_1stage_sniev2-7op",
+	"dg_ev43_1stage_sniev2-8ed",
+
 	"dg_mq01_1stage_c01_1_intro",
 	"dg_mq01_1stage_c01_1_op",
 	"dg_mq01_1stage_c01_2_ed",
@@ -90,6 +106,25 @@ const DialogAssetGroups = new Set([
 	"dg_mq01_1stage_c01_6_op",
 	"dg_mq01_1stage_c01_7_ed",
 	"dg_mq01_1stage_c01_7_op",
+
+	"dg_mq01_1stage_c01_side1_ed",
+	"dg_mq01_1stage_c01_side2_ed",
+	"dg_mq01_1stage_c01_side3_ed",
+	"dg_mq01_1stage_c04_side1_ed",
+	"dg_mq01_1stage_c04_side3_ed",
+	"dg_mq01_1stage_c04_side3_op",
+	"dg_mq01_1stage_c04_side4_ed",
+	"dg_mq01_1stage_c04_side5_ed",
+	"dg_mq01_1stage_c04_side5_op",
+	"dg_mq01_1stage_c04_side6_ed",
+	"dg_mq01_1stage_c04_side6_op",
+	"dg_mq01_1stage_c06_side1_ed",
+	"dg_mq01_1stage_c06_side2_ed",
+	"dg_mq01_1stage_c06_side3_ed",
+	"dg_mq01_1stage_c06_side3_op",
+	"dg_mq01_1stage_c06_side4_ed",
+	"dg_mq01_1stage_c06_side4_op",
+	"dg_mq01_1stage_c06_side5_ed",
 
 	"dg_mq02_1stage_c02_1_ed",
 	"dg_mq02_1stage_c02_2_ed",
@@ -120,9 +155,10 @@ const DialogAssetGroupAliases = new Map([
 	["dg_ev41_1stage_celsi4op", "dg_ev41_1stage_celsi4ed"],
 ]);
 
-/** A typo in the original MQ01 C01_2_ED asset; only this exact row is an override. */
+/** Irregular row keys in the original assets (typo, non-numeric suffix), matched exactly. */
 const DialogAssetRowKeys = new Set([
 	"dg_mq01_1stge_c01_a2_ed_68",
+	"dg_ev43_1stage_sniev2-3op_54_!",
 ]);
 
 /** @param key key of dialogue row (`{group}_{index}`, with optional `_1` or `-1` branch suffixes) */

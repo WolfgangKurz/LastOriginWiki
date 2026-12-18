@@ -597,6 +597,8 @@ source:
   - - Ev:Ev36:EV1-4EX
   - - Ev:Ev40:EV2-2EX
     - Ev:Ev40:EV2-2EXH
+  - - Ev:Ev43:EV1-1EX
+    - Ev:Ev43:EV1-1EXH
 oneoff: false
 oathable: true
 entryReqMap: []
@@ -1276,7 +1278,7 @@ skills:
                 - 0
                 - 1
                 - 2
-              target: 2
+              target: 1
               buffs:
                 - icon: BuffIcon_DEF_RESSURRECT
                   desc:
@@ -2745,7 +2747,7 @@ skills:
               maxStack: 0
               overlapGroup: -1
             - key: Effect_PECS_Fortune_N_53
-              on: round
+              on: wave
               if:
                 - on:
                     target: target
@@ -2774,8 +2776,7 @@ skills:
                     value: "0"
                     level: "0"
                   attr: 3
-                  erase:
-                    rounds: 1
+                  erase: {}
                   value:
                     isBuff: true
                     type: 8
@@ -2783,13 +2784,13 @@ skills:
                       base: 0
                       per: 0
                   overlap: 4
-              maxStack: 0
+              maxStack: 1
               overlapGroup: -1
             - key: Effect_PECS_Fortune_N_54
               on: round
               if:
                 - in_squad_buff:
-                    - Effect_PECS_Fortune_N_52
+                    - Effect_PECS_Fortune_N_53
                   count:
                     - 0
                 - false

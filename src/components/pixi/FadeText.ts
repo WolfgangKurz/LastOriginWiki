@@ -1,7 +1,7 @@
 import * as PIXI from "pixi.js";
 import { findSpans } from "unicode-default-word-boundary";
 
-import { type Font, type FontGlyph, FontGet, FontPriority, FontVariant } from "@/libs/Font";
+import { type Font, type FontGlyph, FontFamilies, FontGet, FontVariant } from "@/libs/Font";
 
 import FadeContainer from "@/components/pixi/FadeContainer";
 
@@ -43,7 +43,7 @@ interface LayoutSpan {
 	y: number;
 }
 
-const FALLBACK_CHAR = "?";
+export const FALLBACK_CHAR = "?";
 
 /**
  * Fading text with BB code formatting (see `Nn`),
@@ -184,12 +184,7 @@ export default class FadeText extends FadeContainer {
 			return;
 		}
 
-		const families = [
-			this._style?.fontFamily,
-			...FontPriority,
-		]
-			.filter((r): r is string => !!r)
-			.reduce<string[]>((p, c) => p.includes(c) ? p : [...p, c], []);
+		const families = FontFamilies(this._style?.fontFamily);
 
 		const fontSize = this._style?.fontSize ?? 14;
 		const fontWeight = this._style?.fontWeight ?? 400;
