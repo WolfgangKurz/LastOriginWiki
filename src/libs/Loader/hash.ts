@@ -5917,8 +5917,8 @@ export default {
 			"ST_Mercury": "88b9e6a5",
 			"ST_Tiamat": "d8d17a26",
 			"ST_Ullr": "9bda2a75",
-			"TC_Kiwi": "cefceaf9",
-			"TC_Langka": "30321b55",
+			"TC_Kiwi": "e8bf0ea1",
+			"TC_Langka": "18ff5dba",
 			"TC_Namo": "dc6affcf",
 			"TC_SaniYang": "402a8315"
 		}

@@ -3666,6 +3666,23 @@ skills:
             base: 0.15
             per: 0.015
             chance: 1
+    desc:
+      KR: |-
+        비밀병기를 출격시켜 지정 범위에 <dmg elem="ice" />를 줍니다.
+        <sec typ="cond">적중 시</sec>, 2라운드 동안 대상을 <import name="FLOOD" p="5,6,7" /> 상태로 만듭니다.
+        <sec typ="cond">치명타 시</sec>, 2라운드 동안 대상의 <sec typ="buff"><buff typ="ICERES_DOWN" /> 냉기 저항 <val idx="4" r /></sec>가 감소합니다.
+      EN: |-
+        Deploys a secret weapon, dealing <dmg elem="ice" /> to enemies in the designated area.
+        <sec typ="cond">On hit</sec>, inflicts <import name="FLOOD" p="5,6,7" /> on the target for 2 rounds.
+        <sec typ="cond">On critical hit</sec>, reduces the target's <sec typ="buff"><buff typ="ICERES_DOWN" /> Ice Resistance by <val idx="4" r /></sec> for 2 rounds.
+      JP: |-
+        秘密兵器を出撃させ、指定範囲に<dmg elem="ice" />を与えます。
+        <sec typ="cond">命中時</sec>、2ラウンドの間、対象を<import name="FLOOD" p="5,6,7" />状態にします。
+        <sec typ="cond">クリティカル時</sec>、2ラウンドの間、対象の<sec typ="buff"><buff typ="ICERES_DOWN" /> 冷気耐性が<val idx="4" r /></sec>減少します。
+      TC: |-
+        派出秘密武器，對指定範圍造成<dmg elem="ice" />。
+        <sec typ="cond">命中時</sec>，使目標陷入<import name="FLOOD" p="5,6,7" />狀態，持續2回合。
+        <sec typ="cond">暴擊時</sec>，目標的<sec typ="buff"><buff typ="ICERES_DOWN" /> 冷氣抗性減少<val idx="4" r /></sec>，持續2回合。
   "2":
     key: "2"
     icon: Haze
@@ -5344,6 +5361,23 @@ skills:
             base: 0.15
             per: 0.015
             chance: 1
+    desc:
+      KR: |-
+        비밀병기를 출격시켜 지정 범위에 <sec typ="attr">보호 무시</sec> <dmg elem="ice" />를 줍니다.
+        <sec typ="cond">적중 대상이 <buff typ="ICERES_DOWN" /> 냉기 또는 <buff typ="LIGHTNINGRES_DOWN" /> 전기 저항 감소 상태일 경우</sec>, <sec typ="dmg"><buff typ="IceATK_UP" /> 피해량 <val idx="0" r /></sec>가 증가합니다.
+        <sec typ="cond">치명타 시</sec> <sec typ="cond">대상이 <buff typ="ICERES_DOWN" /> 냉기 및 <buff typ="LIGHTNINGRES_DOWN" /> 전기 저항 감소 상태일 경우</sec>, 대상의 <sec typ="buff"><buff typ="REMOVE_BUFF" /> 강화 효과를 해제</sec>합니다.
+      EN: |-
+        Deploys a secret weapon, dealing <sec typ="attr">Protection-Ignoring</sec> <dmg elem="ice" /> to enemies in the designated area.
+        <sec typ="cond">If the target hit has reduced <buff typ="ICERES_DOWN" /> Ice or <buff typ="LIGHTNINGRES_DOWN" /> Lightning Resistance</sec>, <sec typ="dmg"><buff typ="IceATK_UP" /> damage dealt increases by <val idx="0" r /></sec>.
+        <sec typ="cond">On critical hit</sec>, <sec typ="cond">if the target has reduced <buff typ="ICERES_DOWN" /> Ice and <buff typ="LIGHTNINGRES_DOWN" /> Lightning Resistance</sec>, <sec typ="buff"><buff typ="REMOVE_BUFF" /> removes buffs</sec> from the target.
+      JP: |-
+        秘密兵器を出撃させ、指定範囲に<sec typ="attr">保護無視</sec>の<dmg elem="ice" />を与えます。
+        <sec typ="cond">命中した対象が<buff typ="ICERES_DOWN" /> 冷気または<buff typ="LIGHTNINGRES_DOWN" /> 電気耐性減少状態の場合</sec>、<sec typ="dmg"><buff typ="IceATK_UP" /> ダメージ量が<val idx="0" r /></sec>増加します。
+        <sec typ="cond">クリティカル時</sec>、<sec typ="cond">対象が<buff typ="ICERES_DOWN" /> 冷気および<buff typ="LIGHTNINGRES_DOWN" /> 電気耐性減少状態の場合</sec>、対象の<sec typ="buff"><buff typ="REMOVE_BUFF" /> 強化効果を解除</sec>します。
+      TC: |-
+        派出秘密武器，對指定範圍造成<sec typ="attr">無視保護</sec>的<dmg elem="ice" />。
+        <sec typ="cond">若命中的目標處於<buff typ="ICERES_DOWN" /> 冷氣或<buff typ="LIGHTNINGRES_DOWN" /> 電擊抗性減少狀態</sec>，則<sec typ="dmg"><buff typ="IceATK_UP" /> 傷害量增加<val idx="0" r /></sec>。
+        <sec typ="cond">暴擊時</sec>，<sec typ="cond">若目標同時處於<buff typ="ICERES_DOWN" /> 冷氣及<buff typ="LIGHTNINGRES_DOWN" /> 電擊抗性減少狀態</sec>，則目標的<sec typ="buff"><buff typ="REMOVE_BUFF" /> 強化效果將被解除</sec>。
   "3":
     key: "3"
     icon: P.SelfAtkBuff
@@ -5549,6 +5583,23 @@ skills:
             base: 0.15
             per: 0.015
             chance: 1
+    desc:
+      KR: |-
+        <sec typ="cond">라운드 개시 시</sec>, 자신은 <sec typ="buff"><buff typ="BARRIER_PIERCE" /> 방어막 / 피해 감소 무시</sec> 효과를 획득합니다.
+        <sec typ="cond">자신이 <buff typ="SUPPORT_ATTACK" /> 공격 지원을 받고 있을 경우</sec>, <sec>상기 효과는 범위 내 아군 바이오로이드에게도 영향을 미칩니다.</sec>
+        <sec typ="cond">적 처치 시</sec>, 샘플을 수집하여 2라운드 동안 범위 내 아군에게 <sec typ="dmg"><buff typ="ATK_UP" /> 광역 피해 집중 <val idx="3" r /></sec> 효과를 부여합니다.
+      EN: |-
+        <sec typ="cond">At the start of each round</sec>, gains the <sec typ="buff"><buff typ="BARRIER_PIERCE" /> Ignore Barrier / Damage Reduction</sec> effect.
+        <sec typ="cond">If self is receiving <buff typ="SUPPORT_ATTACK" /> Attack Support</sec>, <sec>the above effect also applies to allied Bioroids within range.</sec>
+        <sec typ="cond">On defeating an enemy</sec>, collects a sample, granting allies within range the <sec typ="dmg"><buff typ="ATK_UP" /> AoE Damage Concentration <val idx="3" r /></sec> effect for 2 rounds.
+      JP: |-
+        <sec typ="cond">ラウンド開始時</sec>、自身は<sec typ="buff"><buff typ="BARRIER_PIERCE" /> バリア／被ダメージ減少無視</sec>効果を獲得します。
+        <sec typ="cond">自身が<buff typ="SUPPORT_ATTACK" /> 攻撃支援を受けている場合</sec>、<sec>上記効果は範囲内の味方バイオロイドにも適用されます。</sec>
+        <sec typ="cond">敵撃破時</sec>、サンプルを採取し、2ラウンドの間、範囲内の味方に<sec typ="dmg"><buff typ="ATK_UP" /> 広範囲ダメージ集中<val idx="3" r /></sec>効果を付与します。
+      TC: |-
+        <sec typ="cond">回合開始時</sec>，自身獲得<sec typ="buff"><buff typ="BARRIER_PIERCE" /> 無視護盾／傷害減免</sec>效果。
+        <sec typ="cond">若自身正受到<buff typ="SUPPORT_ATTACK" /> 攻擊支援</sec>，<sec>上述效果也會套用至範圍內的我方生化人。</sec>
+        <sec typ="cond">擊倒敵人時</sec>，收集樣本，賦予範圍內的我方單位<sec typ="dmg"><buff typ="ATK_UP" /> 範圍傷害集中<val idx="3" r /></sec>效果，持續2回合。
   "4":
     key: "4"
     icon: P.TeamAtkBuff
@@ -6418,6 +6469,23 @@ skills:
             base: -2.5
             per: -0.25
             chance: 1
+    desc:
+      KR: |-
+        <sec typ="cond">공격 적중 시</sec>, 3라운드 동안 자신의 <sec typ="buff"><buff typ="ATK_UP" /> 공격력 <val idx="3" /></sec>이 증가합니다.
+        <sec typ="cond">실험을 지시할 <cmt t="대학원생"><char uid="TC_Namo" /></cmt>이 있을 경우</sec>, <sec>상기 효과는 범위 내 아군 공격기에게도 영향을 미칩니다.</sec>
+        <sec typ="cond">자신 또는 <cmt t="라이벌"><char uid="TC_SaniYang" /></cmt>의 스킬 효과가 적용 중인 아군 수에 각각 비례하여</sec>, 라운드 개시 시 자신의 <sec typ="buff"><buff typ="AP_SHIFT" /> 1 / 2 스킬 소모 AP <val idx="12" /></sec>이(가) 감소합니다.
+      EN: |-
+        <sec typ="cond">When an attack hits</sec>, increases own <sec typ="buff"><buff typ="ATK_UP" /> Attack by <val idx="3" /></sec> for 3 rounds.
+        <sec typ="cond">If the <cmt t="Graduate Student"><char uid="TC_Namo" /></cmt> is present to be assigned experiments</sec>, <sec>the above effect also applies to allied Attackers within range.</sec>
+        <sec typ="cond">In proportion to the respective numbers of allies affected by skill effects from self or the <cmt t="Rival"><char uid="TC_SaniYang" /></cmt></sec>, at the start of each round, reduces own <sec typ="buff"><buff typ="AP_SHIFT" /> AP Cost of Skills 1 / 2 by <val idx="12" /></sec>.
+      JP: |-
+        <sec typ="cond">攻撃命中時</sec>、3ラウンドの間、自身の<sec typ="buff"><buff typ="ATK_UP" /> 攻撃力が<val idx="3" /></sec>増加します。
+        <sec typ="cond">実験を指示する相手である<cmt t="大学院生"><char uid="TC_Namo" /></cmt>がいる場合</sec>、<sec>上記効果は範囲内の味方攻撃機にも適用されます。</sec>
+        <sec typ="cond">自身または<cmt t="ライバル"><char uid="TC_SaniYang" /></cmt>のスキル効果が適用されている味方の数にそれぞれ比例して</sec>、ラウンド開始時に自身の<sec typ="buff"><buff typ="AP_SHIFT" /> スキル1／2の消費APが<val idx="12" /></sec>減少します。
+      TC: |-
+        <sec typ="cond">攻擊命中時</sec>，自身的<sec typ="buff"><buff typ="ATK_UP" /> 攻擊力增加<val idx="3" /></sec>，持續3回合。
+        <sec typ="cond">若有可指派實驗的<cmt t="研究生"><char uid="TC_Namo" /></cmt>在場</sec>，<sec>上述效果也會套用至範圍內的我方攻擊機。</sec>
+        <sec typ="cond">依受到自身或<cmt t="競爭對手"><char uid="TC_SaniYang" /></cmt>技能效果影響的我方單位數量分別按比例計算</sec>，回合開始時，自身的<sec typ="buff"><buff typ="AP_SHIFT" /> 技能1／2消耗的AP減少<val idx="12" /></sec>。
   "5":
     key: "5"
     icon: P.TeamAtkDeBuff
@@ -7121,6 +7189,23 @@ skills:
             base: 0.05
             per: 0
             chance: 1
+    desc:
+      KR: |-
+        <sec typ="cond">라운드 개시 시</sec>, 적 공격기의 <sec typ="buff"><buff typ="Disallow" /> 공격력 강화 효과를 차단</sec>합니다.
+        <sec typ="cond"><cmt t="테일즈 코퍼레이션"><import name="TalesCorp" /></cmt> 소속 지원기 / 보호기가 있을 경우</sec>, <sec>상기 효과는 각각 적 지원기 / 보호기에게도 영향을 미칩니다.</sec>
+        <sec typ="cond">자신이 효과를 차단한 적의 역할군 1종당</sec>, <sec typ="cond">라운드 개시 시</sec> 모든 적의 <sec typ="dmg"><buff typ="SKILL_DOWN" /> 스킬 위력 <val idx="5" r /></sec>가 감소합니다.
+      EN: |-
+        <sec typ="cond">At the start of each round</sec>, <sec typ="buff"><buff typ="Disallow" /> blocks Attack buffs</sec> on enemy Attackers.
+        <sec typ="cond">If a <cmt t="Tales Corporation"><import name="TalesCorp" /></cmt> Supporter / Defender is present</sec>, <sec>the above effect also applies to enemy Supporters / Defenders, respectively.</sec>
+        <sec typ="cond">For each distinct enemy role whose effects have been blocked by self</sec>, <sec typ="cond">at the start of each round</sec>, reduces all enemies' <sec typ="dmg"><buff typ="SKILL_DOWN" /> Skill Power by <val idx="5" r /></sec>.
+      JP: |-
+        <sec typ="cond">ラウンド開始時</sec>、敵攻撃機の<sec typ="buff"><buff typ="Disallow" /> 攻撃力強化効果を遮断</sec>します。
+        <sec typ="cond"><cmt t="テイルズコーポレーション"><import name="TalesCorp" /></cmt>所属の支援機／保護機がいる場合</sec>、<sec>上記効果はそれぞれ敵支援機／保護機にも適用されます。</sec>
+        <sec typ="cond">自身が効果を遮断した敵の役割群1種類につき</sec>、<sec typ="cond">ラウンド開始時</sec>にすべての敵の<sec typ="dmg"><buff typ="SKILL_DOWN" /> スキル威力が<val idx="5" r /></sec>減少します。
+      TC: |-
+        <sec typ="cond">回合開始時</sec>，敵方攻擊機的<sec typ="buff"><buff typ="Disallow" /> 攻擊力強化效果將被封鎖</sec>。
+        <sec typ="cond">若有<cmt t="泰爾斯企業"><import name="TalesCorp" /></cmt>所屬的支援機／保護機</sec>，<sec>上述效果也會分別套用至敵方支援機／保護機。</sec>
+        <sec typ="cond">自身封鎖效果的敵人每包含1種職能類型</sec>，<sec typ="cond">回合開始時</sec>，所有敵人的<sec typ="dmg"><buff typ="SKILL_DOWN" /> 技能威力減少<val idx="5" r /></sec>。
 dialogue: {}
 skins:
   sid: null

@@ -7130,6 +7130,23 @@ skills:
             base: 0.15
             per: 0.015
             chance: 1
+    desc:
+      KR: |-
+        호쾌하게 주먹을 내질러 지정 범위에 <sec typ="attr">보호 무시</sec> <dmg elem="lightning" />를 줍니다.
+        <sec typ="cond">적중 시</sec>, 2라운드 동안 대상을 <sec typ="buff"><buff typ="PROVOKE" /> 도발</sec>합니다.
+        <sec typ="cond">치명타 시</sec>, 자신에게 적용된 <sec typ="buff"><buff typ="REMOVE_DEBUFF" /> 해로운 효과를 해제</sec>합니다.
+      EN: |-
+        Unleashes a powerful punch, dealing <sec typ="attr">Protection-Ignoring</sec> <dmg elem="lightning" /> to enemies in the designated area.
+        <sec typ="cond">On hit</sec>, <sec typ="buff"><buff typ="PROVOKE" /> Taunts</sec> the target for 2 rounds.
+        <sec typ="cond">On critical hit</sec>, <sec typ="buff"><buff typ="REMOVE_DEBUFF" /> removes harmful effects</sec> from self.
+      JP: |-
+        豪快に拳を突き出し、指定範囲に<sec typ="attr">保護無視</sec>の<dmg elem="lightning" />を与えます。
+        <sec typ="cond">命中時</sec>、2ラウンドの間、対象を<sec typ="buff"><buff typ="PROVOKE" /> 挑発</sec>します。
+        <sec typ="cond">クリティカル時</sec>、自身に適用されている<sec typ="buff"><buff typ="REMOVE_DEBUFF" /> 有害効果を解除</sec>します。
+      TC: |-
+        豪邁地揮出拳頭，對指定範圍造成<sec typ="attr">無視保護</sec>的<dmg elem="lightning" />。
+        <sec typ="cond">命中時</sec>，<sec typ="buff"><buff typ="PROVOKE" /> 挑釁</sec>目標，持續2回合。
+        <sec typ="cond">暴擊時</sec>，自身受到的<sec typ="buff"><buff typ="REMOVE_DEBUFF" /> 有害效果將被解除</sec>。
   "2":
     key: "2"
     icon: MeleeAttack
@@ -14296,6 +14313,23 @@ skills:
             base: 0.15
             per: 0.015
             chance: 1
+    desc:
+      KR: |-
+        주먹 난타로 단일 대상에게 <dmg elem="lightning" />를 줍니다.
+        <sec typ="cond">적중 시</sec>, 2라운드 동안 대상이 <sec typ="buff"><buff typ="VULNERABLE" /> 받는 피해 <val idx="0" r /></sec>가 증가합니다.
+        <sec typ="cond">치명타 시</sec>, 대상의 <sec typ="buff"><buff typ="REMOVE_BUFF" /> 피해 최소화 / 무효화 효과를 해제</sec>합니다.
+      EN: |-
+        Unleashes a flurry of punches, dealing <dmg elem="lightning" /> to a single target.
+        <sec typ="cond">On hit</sec>, increases the target's <sec typ="buff"><buff typ="VULNERABLE" /> Damage Taken by <val idx="0" r /></sec> for 2 rounds.
+        <sec typ="cond">On critical hit</sec>, <sec typ="buff"><buff typ="REMOVE_BUFF" /> removes Damage Minimization / Nullification effects</sec> from the target.
+      JP: |-
+        拳の連打で単体の対象に<dmg elem="lightning" />を与えます。
+        <sec typ="cond">命中時</sec>、2ラウンドの間、対象の<sec typ="buff"><buff typ="VULNERABLE" /> 被ダメージが<val idx="0" r /></sec>増加します。
+        <sec typ="cond">クリティカル時</sec>、対象の<sec typ="buff"><buff typ="REMOVE_BUFF" /> ダメージ最小化／無効化効果を解除</sec>します。
+      TC: |-
+        以連續拳擊對單一目標造成<dmg elem="lightning" />。
+        <sec typ="cond">命中時</sec>，目標的<sec typ="buff"><buff typ="VULNERABLE" /> 受到的傷害增加<val idx="0" r /></sec>，持續2回合。
+        <sec typ="cond">暴擊時</sec>，目標的<sec typ="buff"><buff typ="REMOVE_BUFF" /> 傷害最小化／無效化效果將被解除</sec>。
   "3":
     key: "3"
     icon: P.SelfDefBuff
@@ -14620,6 +14654,27 @@ skills:
             base: 0.9
             per: 0.07
             chance: 1
+    desc:
+      KR: |-
+        <sec typ="cond">전투 개시 시</sec>, <sec typ="attr">해제 불가</sec>한 <sec typ="buff"><buff typ="DAMAGE_REDUCE" /> 피해 최소화</sec> 효과를 획득합니다.
+        <sec>해당 효과는 자신의 HP가 95% 이하가 되면 해제됩니다.</sec>
+        <sec typ="cond">라운드 개시 시</sec>, <sec typ="buff"><buff typ="COUNTER" /> <val idx="4" r signless /> / <val idx="5" r signless /> / <val idx="6" r signless /> 위력으로 반격 <sec>2회</sec></sec>가 활성화됩니다.
+        <sec>라운드 진행에 따라 위력이 점차 증가합니다.</sec>
+      EN: |-
+        <sec typ="cond">At the start of battle</sec>, gains an <sec typ="attr">Irremovable</sec> <sec typ="buff"><buff typ="DAMAGE_REDUCE" /> Damage Minimization</sec> effect.
+        <sec>This effect is removed when own HP drops to 95% or below.</sec>
+        <sec typ="cond">At the start of each round</sec>, activates <sec typ="buff"><buff typ="COUNTER" /> Counterattack at <val idx="4" r signless /> / <val idx="5" r signless /> / <val idx="6" r signless /> power, up to <sec>2 times</sec></sec>.
+        <sec>Power gradually increases as rounds progress.</sec>
+      JP: |-
+        <sec typ="cond">戦闘開始時</sec>、<sec typ="attr">解除不可</sec>の<sec typ="buff"><buff typ="DAMAGE_REDUCE" /> ダメージ最小化</sec>効果を獲得します。
+        <sec>この効果は自身のHPが95%以下になると解除されます。</sec>
+        <sec typ="cond">ラウンド開始時</sec>、<sec typ="buff"><buff typ="COUNTER" /> <val idx="4" r signless />／<val idx="5" r signless />／<val idx="6" r signless />の威力で反撃<sec>2回</sec></sec>が有効になります。
+        <sec>ラウンドの経過に伴い威力が徐々に増加します。</sec>
+      TC: |-
+        <sec typ="cond">戰鬥開始時</sec>，獲得<sec typ="attr">無法解除</sec>的<sec typ="buff"><buff typ="DAMAGE_REDUCE" /> 傷害最小化</sec>效果。
+        <sec>自身HP降至95%或以下時，此效果將解除。</sec>
+        <sec typ="cond">回合開始時</sec>，啟用<sec typ="buff"><buff typ="COUNTER" /> 威力為<val idx="4" r signless />／<val idx="5" r signless />／<val idx="6" r signless />的反擊<sec>2次</sec></sec>。
+        <sec>威力會隨回合推進逐漸提升。</sec>
   "4":
     key: "4"
     icon: P.TeamSpdDeBuff
@@ -15090,6 +15145,31 @@ skills:
             base: 0.5
             per: 0.05
             chance: 1
+    desc:
+      KR: |-
+        자신은 <sec><buff typ="ATK_UP" /> 공격력 증감 효과를 받지 않습니다</sec>.
+        <sec>하지만 <cmt t="엄마"><char uid="TC_SaniYang" /></cmt> 말은 잘 듣습니다.</sec>
+        <sec typ="cond">적 처치 시</sec>, <sec typ="cond"><buff typ="PROVOKE" /> 도발 상태</sec>인 모든 적의 <sec typ="buff"><buff typ="AP_DOWN" /> AP <val idx="7" /></sec>이(가) 감소합니다.
+        <sec typ="cond">반격 시</sec>, 자신의 <sec typ="buff"><buff typ="AP_UP" /> AP <val idx="8" /></sec>이(가) 증가합니다.
+        <sec><sec typ="cond"><cmt t="테일즈 코퍼레이션"><import name="TalesCorp" /></cmt> 소속 전투원</sec>에게는 효과의 50%를 공유합니다.</sec>
+      EN: |-
+        Self is <sec><buff typ="ATK_UP" /> unaffected by Attack increases or decreases</sec>.
+        <sec>But always listens to <cmt t="Mom"><char uid="TC_SaniYang" /></cmt>.</sec>
+        <sec typ="cond">On defeating an enemy</sec>, reduces all <sec typ="cond"><buff typ="PROVOKE" /> Taunted</sec> enemies' <sec typ="buff"><buff typ="AP_DOWN" /> AP by <val idx="7" /></sec>.
+        <sec typ="cond">On counterattack</sec>, increases own <sec typ="buff"><buff typ="AP_UP" /> AP by <val idx="8" /></sec>.
+        <sec><sec typ="cond"><cmt t="Tales Corporation"><import name="TalesCorp" /></cmt> combatants</sec> also receive 50% of the effect.</sec>
+      JP: |-
+        自身は<sec><buff typ="ATK_UP" /> 攻撃力増減効果を受けません</sec>。
+        <sec>でも、<cmt t="ママ"><char uid="TC_SaniYang" /></cmt>の言うことはよく聞きます。</sec>
+        <sec typ="cond">敵撃破時</sec>、<sec typ="cond"><buff typ="PROVOKE" /> 挑発状態</sec>のすべての敵の<sec typ="buff"><buff typ="AP_DOWN" /> APが<val idx="7" /></sec>減少します。
+        <sec typ="cond">反撃時</sec>、自身の<sec typ="buff"><buff typ="AP_UP" /> APが<val idx="8" /></sec>増加します。
+        <sec><sec typ="cond"><cmt t="テイルズコーポレーション"><import name="TalesCorp" /></cmt>所属戦闘員</sec>には効果の50%が共有されます。</sec>
+      TC: |-
+        自身<sec><buff typ="ATK_UP" /> 不受攻擊力增減效果影響</sec>。
+        <sec>不過，倒是很聽<cmt t="媽媽"><char uid="TC_SaniYang" /></cmt>的話。</sec>
+        <sec typ="cond">擊倒敵人時</sec>，所有處於<sec typ="cond"><buff typ="PROVOKE" /> 挑釁狀態</sec>的敵人的<sec typ="buff"><buff typ="AP_DOWN" /> AP減少<val idx="7" /></sec>。
+        <sec typ="cond">反擊時</sec>，自身的<sec typ="buff"><buff typ="AP_UP" /> AP增加<val idx="8" /></sec>。
+        <sec><sec typ="cond"><cmt t="泰爾斯企業"><import name="TalesCorp" /></cmt>所屬戰鬥員</sec>也會共享50%的效果。</sec>
   "5":
     key: "5"
     icon: P.TeamAtkDeBuff
@@ -15777,6 +15857,27 @@ skills:
             base: 1
             per: 0
             chance: 1
+    desc:
+      KR: |-
+        <sec typ="cond">라운드 개시 시</sec>, 모든 <sec typ="buff"><buff typ="PROVOKE" /> 적 보호기를 도발</sec>합니다.
+        <sec>해당 효과는 대상의 효과 저항을 무시합니다.</sec>
+        <sec typ="cond"><cmt t="테일즈 코퍼레이션"><import name="TalesCorp" /></cmt> 소속 공격 / 지원기가 있을 경우</sec>, 추가로 각각 <sec typ="buff"><buff typ="PROVOKE" /> 적 공격 / 지원기를 도발</sec>합니다.
+        <sec typ="cond">자신이 도발한 적의 역할군 1종당</sec>, <sec typ="cond">라운드 개시 시</sec> 자신이 도발한 적의 <sec typ="buff"><buff typ="ATK_DOWN" /> 공격력 <val idx="5" r /></sec>가 감소합니다.
+      EN: |-
+        <sec typ="cond">At the start of each round</sec>, <sec typ="buff"><buff typ="PROVOKE" /> Taunts all enemy Defenders</sec>.
+        <sec>This effect ignores the targets' Effect Resistance.</sec>
+        <sec typ="cond">If a <cmt t="Tales Corporation"><import name="TalesCorp" /></cmt> Attacker / Supporter is present</sec>, additionally <sec typ="buff"><buff typ="PROVOKE" /> Taunts enemy Attackers / Supporters, respectively</sec>.
+        <sec typ="cond">For each distinct role among enemies Taunted by self</sec>, <sec typ="cond">at the start of each round</sec>, reduces the <sec typ="buff"><buff typ="ATK_DOWN" /> Attack of enemies Taunted by self by <val idx="5" r /></sec>.
+      JP: |-
+        <sec typ="cond">ラウンド開始時</sec>、すべての<sec typ="buff"><buff typ="PROVOKE" /> 敵保護機を挑発</sec>します。
+        <sec>この効果は対象の効果抵抗を無視します。</sec>
+        <sec typ="cond"><cmt t="テイルズコーポレーション"><import name="TalesCorp" /></cmt>所属の攻撃機／支援機がいる場合</sec>、追加でそれぞれ<sec typ="buff"><buff typ="PROVOKE" /> 敵攻撃機／支援機を挑発</sec>します。
+        <sec typ="cond">自身が挑発した敵の役割群1種類につき</sec>、<sec typ="cond">ラウンド開始時</sec>に自身が挑発した敵の<sec typ="buff"><buff typ="ATK_DOWN" /> 攻撃力が<val idx="5" r /></sec>減少します。
+      TC: |-
+        <sec typ="cond">回合開始時</sec>，<sec typ="buff"><buff typ="PROVOKE" /> 挑釁所有敵方保護機</sec>。
+        <sec>此效果無視目標的效果抵抗。</sec>
+        <sec typ="cond">若有<cmt t="泰爾斯企業"><import name="TalesCorp" /></cmt>所屬的攻擊機／支援機</sec>，則額外分別<sec typ="buff"><buff typ="PROVOKE" /> 挑釁敵方攻擊機／支援機</sec>。
+        <sec typ="cond">自身挑釁的敵人每包含1種職能類型</sec>，<sec typ="cond">回合開始時</sec>，自身挑釁的敵人的<sec typ="buff"><buff typ="ATK_DOWN" /> 攻擊力減少<val idx="5" r /></sec>。
 dialogue: {}
 skins:
   sid: null
