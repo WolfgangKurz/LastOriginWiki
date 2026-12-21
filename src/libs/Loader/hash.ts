@@ -1842,7 +1842,7 @@ export default {
 		"filterable.enemy": "e32f9784",
 		"filterable.equip": "e5f45a45",
 		"filterable.facility": "b3f0e54b",
-		"filterable.unit": "872b5fe8",
+		"filterable.unit": "68762fb5",
 		"gacha": "0fe4bb74",
 		"iw": {
 			"Colossus_01": "c33e7edc",
@@ -5738,7 +5738,7 @@ export default {
 			"BR_Bheur": "55d30555",
 			"BR_Blackhound": "76168a6a",
 			"BR_BloodyPanther": "45ca04ff",
-			"BR_Brownie": "7844f81a",
+			"BR_Brownie": "457d0025",
 			"BR_Brunhild": "7331b236",
 			"BR_Bulgasari": "b1f9800e",
 			"BR_Calista": "09a76e21",
@@ -5917,8 +5917,8 @@ export default {
 			"ST_Mercury": "88b9e6a5",
 			"ST_Tiamat": "d8d17a26",
 			"ST_Ullr": "9bda2a75",
-			"TC_Kiwi": "e8bf0ea1",
-			"TC_Langka": "87e3d087",
+			"TC_Kiwi": "15208351",
+			"TC_Langka": "efeebb09",
 			"TC_Namo": "dc6affcf",
 			"TC_SaniYang": "402a8315"
 		}
