@@ -148,6 +148,7 @@ export default class PixiSpineModel extends FadeContainer {
 	}
 
 	private selectedSkins: string[] = [];
+	private useGoogleSkin = false;
 	private lastFace: string = "";
 
 	private spine: spine.Spine | undefined;
@@ -191,6 +192,16 @@ export default class PixiSpineModel extends FadeContainer {
 			else {
 				const changeExt = (path: string, ext: string): string => `${path.substring(0, path.lastIndexOf("."))}.${ext}`;
 
+				const loadAnimation = async () => {
+					const path = `${baseURL}/${fname}_anim`;
+					if (atlasIdName) {
+						const response = await fetch(`${path}${atlasIdName}.json`);
+						if (response.ok && !response.headers.get("content-type")?.includes("text/html"))
+							return response.json();
+					}
+					return fetch(`${path}.json`).then(r => r.json());
+				};
+
 				fetch(`${baseURL}/${fname}${atlasIdName}.json.lzma`)
 					.then(r => r.arrayBuffer())
 					.then(r => LZMADecompression(r, "json"))
@@ -198,7 +209,7 @@ export default class PixiSpineModel extends FadeContainer {
 					.then(r => Promise.all([
 						r,
 						fetch(`${baseURL}/${fname}${atlasIdName}.atlas`).then(r => r.text()),
-						fetch(`${baseURL}/${fname}_anim.json`).then(r => r.json()),
+						loadAnimation(),
 						fetch(`${baseURL}/${fname}_meta.json`).then(r => r.json()),
 					]))
 					.then(([skeletonData, atlasText, anim, metadata]) => {
@@ -461,10 +472,9 @@ export default class PixiSpineModel extends FadeContainer {
 		skinNames.filter(x => x.startsWith("decoration") || x.startsWith("decocation"))
 			.forEach(skin => this.addSkin(skin));
 
-		if (skinNames.includes("breast/Unedited"))
-			this.addSkin("breast/Unedited");
-		else
-			this.addSkin("breast/Censorship");
+		const preferred = this.useGoogleSkin ? "breast/Censorship" : "breast/Unedited";
+		const fallback = this.useGoogleSkin ? "breast/Unedited" : "breast/Censorship";
+		this.addSkin(skinNames.includes(preferred) ? preferred : fallback);
 
 		const collLayer = new LAYERS.Layer(new LAYERS.Group(3));
 		collLayer.name = "*Layer [Collider Layer]";
@@ -739,6 +749,7 @@ export default class PixiSpineModel extends FadeContainer {
 	}
 
 	setGoogle (google: boolean) {
+		this.useGoogleSkin = google;
 		const names = this.skeletonData?.skins.map(r => r.name);
 		if (!names) return;
 
