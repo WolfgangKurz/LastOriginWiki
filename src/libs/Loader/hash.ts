@@ -1842,7 +1842,7 @@ export default {
 		"filterable.enemy": "1db94531",
 		"filterable.equip": "9282969c",
 		"filterable.facility": "b3f0e54b",
-		"filterable.unit": "fa936438",
+		"filterable.unit": "7b3ac170",
 		"gacha": "0fe4bb74",
 		"iw": {
 			"Colossus_01": "c33e7edc",
@@ -5751,7 +5751,7 @@ export default {
 			"BR_Bheur": "55d30555",
 			"BR_Blackhound": "76168a6a",
 			"BR_BloodyPanther": "45ca04ff",
-			"BR_Brownie": "998be496",
+			"BR_Brownie": "2a467e2f",
 			"BR_Brunhild": "7331b236",
 			"BR_Bulgasari": "b1f9800e",
 			"BR_Calista": "09a76e21",
